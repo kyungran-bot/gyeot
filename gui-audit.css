@@ -333,3 +333,7 @@ body:is([data-screen=hospital],[data-screen=goods]) #header .page-title{font-siz
 body[data-screen=article] #header .page-title{font:700 20px/21px var(--body);color:#545d68}
 .family-memories{position:relative;padding-bottom:25px}.family-subtitle{margin-bottom:0;max-width:calc(100% - 120px)}.family-invite{position:absolute;right:16px;top:66px;width:84px;height:36px;border-radius:18px;background:white;color:#8cbdf4;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}.memory-label{margin:23px 20px 18px;height:24px}.family-memories .memory-write{margin-top:18px}
 @media(max-width:359px){body[data-screen=room] #header .page-title{font-size:32px;line-height:32px}.family-invite{width:72px;right:12px}.family-memories h3{max-width:calc(100% - 100px)}}
+
+/* Latest Figma 3D PNG assets */
+.editorial-method{position:relative}.editorial-method .editorial-method-icon{position:absolute;right:14px;top:8px;width:80px;height:80px;object-fit:contain}.editorial-method.method-1 .editorial-method-icon{right:18px;top:12px;width:79px;height:79px}.editorial-method.method-2 .editorial-method-icon{right:18px}.editorial-method h2{position:relative;max-width:calc(100% - 66px)}
+.today-tile .home-news-art{position:absolute;right:16px;bottom:24px;width:70px;height:73px;overflow:hidden}.today-tile .home-news-art img{position:absolute;max-width:none;width:127.01%;height:121.82%;left:-15.64%;top:-8.18%;right:auto;bottom:auto;object-fit:fill}
