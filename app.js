@@ -60,9 +60,9 @@ function goodsReviewCarousel(){
  ];
  const cards=reviews.map(([id,body])=>{
   const product=D.products.find(item=>item.id===id);
-  return link('goods/'+id,img(product.asset,'')+'<div><strong>'+product.name+'</strong><p>'+body+'</p></div>','goods-review');
+  return link('goods/'+id,img('prepare-'+id+'.png','')+'<div><strong>'+product.name+'</strong><p>'+body+'</p></div>','goods-review');
  }).join('');
- return `<section class="goods-reviews" aria-label="구매 후기 예시"><div class="goods-reviews-bar"><h3>구매 후기</h3><small>예시</small><div class="goods-review-controls"><button type="button" data-prev aria-label="이전 후기">‹</button><button type="button" data-play aria-label="자동 넘김 일시정지">Ⅱ</button><button type="button" data-next aria-label="다음 후기">›</button></div></div><div class="goods-review-track">${cards}</div></section>`;
+ return `<section class="goods-reviews" aria-label="구매 후기"><div class="goods-reviews-bar"><h3>구매 후기</h3><div class="goods-review-controls"><button type="button" data-prev aria-label="이전 후기">‹</button><button type="button" data-play aria-label="자동 넘김 일시정지">Ⅱ</button><button type="button" data-next aria-label="다음 후기">›</button></div></div><div class="goods-review-track">${cards}</div></section>`;
 }
 function bindGoodsReviews(){
  const box=$('.goods-reviews');
@@ -98,7 +98,24 @@ function bindGoodsReviews(){
  updatePlay();schedule();
 }
 
-function prepare(){header('Prepare',{root:true});return `<div class="prepare-layout"><section class="panel"><h2>Essentials</h2><div class="essentials-grid">${action('quiz',`<span>오늘의<br>퀴즈</span><span class="arrow">${icon('chevron')}</span>${img('quiz-3d.png')}`,'today-tile quiz')}<a href="#/article/farewell" class="today-tile prepare-news"><span>오늘의<br>카드뉴스</span><span class="arrow">${icon('chevron')}</span>${img('news.png')}</a></div></section><section class="panel"><h2>Funeral Guide</h2><div class="guide-grid">${[['guide','마지막<br>인사 가이드','legal-3d-right40.png'],['checklist','장례<br>체크리스트','checklist-3d-right40.png'],['options','내 근처<br>장례식장','location-3d-right40.png']].map(([r,t,a])=>`<a href="#/${r}" class="guide-tile">${t}${img(a)}${icon('chevron')}</a>`).join('')}</div></section><a href="#/checklist" class="panel cream row between sos-panel"><h2 style="margin:0">SOS Mode</h2>${icon('chevron')}</a><section class="panel goods-section"><h2>Memorial Goods</h2>${goodsReviewCarousel()}</section></div>`}
+function prepare(){
+ header('Prepare',{root:true});
+ const arrow='<span class="prepare-arrow" aria-hidden="true"></span>';
+ const guides=[
+  ['guide','마지막<br>인사 가이드','legal'],
+  ['checklist','장례<br>체크리스트','check'],
+  ['options','내 근처<br>장례식장','place']
+ ].map(([r,title,asset])=>link(r,title+img('prepare-guide-'+asset+'.png','')+arrow,'prepare-guide-tile')).join('');
+ return `<div class="prepare-sections">
+  <section class="prepare-guide"><h2>Funeral Guide</h2><p>장례에 대한 정보를 한 곳에 모았어요.</p>${img('prepare-flower.png','','prepare-flowers')}<div class="prepare-guide-grid">${guides}</div></section>
+  <a href="#/checklist" class="prepare-sos"><h2>SOS Mode</h2>${arrow}</a>
+  <section class="prepare-essentials"><h2>Essentials</h2><div class="prepare-tiles">
+   ${action('quiz','오늘의<br>퀴즈'+img('prepare-quiz-icon.png','')+arrow,'prepare-quiz-tile')}
+   ${link('article/farewell','오늘의<br>카드뉴스'+img('prepare-news-icon.png','')+arrow,'prepare-news-tile')}
+  </div></section>
+  <section class="prepare-goods"><a href="#/goods/pendant" class="prepare-goods-heading"><h2>Memorial Goods</h2>${arrow}</a>${goodsReviewCarousel()}</section>
+ </div>`;
+}
 function hospital(){header('Hospital Record',{more:true});const f=state.form;return `<form id="hospital-form" class="content-narrow stack"><div><label class="sr-only" for="hospital-search">병명이나 병원명 검색</label><input id="hospital-search" type="search" placeholder="⌕  병명이나 병원명을 검색해 주세요" autocomplete="off"><div class="search-results" id="search-results"></div></div><section><div class="row"><h3>자주 기록하는 병명</h3><small>복수 선택</small></div><div class="scroll-fade"><div class="chips" id="disease-chips">${diseaseChips()}</div></div></section><div class="field"><span class="field-title">자주 가는 병원</span><label class="check-row"><input type="checkbox" id="hospital-choice" ${f.hospital?'checked':''}><strong id="hospital-name">${safe(f.hospital||'연희동물병원')}</strong><small style="margin-left:auto">최근 방문 11.20 ›</small></label></div><label class="field"><span class="field-title">기억해야 할 선생님 말씀</span><textarea id="memo" placeholder="주의할 증상, 다음 검사 일정 등을 적어주세요.">${safe(f.memo)}</textarea></label><div class="field"><span class="field-title">약은 언제까지, 몇 번 먹나요?</span><div class="med-chips" id="med-summary">${medicineSummary()}</div></div><div class="field"><div class="row between"><strong>사진 첨부</strong><small class="grow">선택 · 처방전이나 진료 사진</small><label class="upload" aria-label="사진 첨부">+<input type="file" accept="image/*" multiple id="photo-upload"></label></div><div class="photo-list" id="photos">${photoPreviews()}</div></div><div class="sticky-action form-bottom"><small>저장하면 Record 타임라인에 함께 남아요.</small><button type="submit" class="btn">저장하기</button></div></form>`}
 function diseaseChips(){return [...new Set(['건강검진','결막염','신장수치 검사','감기',...state.form.diseases])].map(t=>action('disease',(state.form.diseases.includes(t)?'✓ ':'')+safe(t),'chip '+(state.form.diseases.includes(t)?'active':''),`data-value="${safe(t)}" aria-pressed="${state.form.diseases.includes(t)}"`)).join('')+action('custom-disease','+ 직접 입력','chip')}
 function medicineSummary(){const f=state.form;return [f.until?`${Number(f.until.split('-')[1])}월 ${Number(f.until.split('-')[2])}일까지`:'기간 선택',`하루 ${f.times}회`,f.meal,`${f.minutes}분`].map(t=>action('medicine',safe(t),'')).join('')}
