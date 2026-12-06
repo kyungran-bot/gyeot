@@ -427,3 +427,17 @@ body[data-screen=prepare] .goods-section { height:auto; min-width:0; align-self:
 .record-hub-gauge {position:relative;color:#557da9;text-align:center}
 .record-hub-gauge svg {width:100%;display:block}
 .record-hub-gauge strong {position:absolute;inset:35% 0 auto;font:700 16px/24px var(--body)}
+
+body[data-screen=record-detail] #header { width:100%;max-width:358px;margin-inline:auto;align-items:center }
+body[data-screen=record-detail] #header h1 { margin:0;font:700 20px/30px var(--body) }
+@media (min-width:900px) {
+ body[data-screen=record-detail] #header h1 { font:400 28px/30px var(--heading) }
+}
+.record-detail .record-hub-chips {flex-wrap:wrap}
+.record-detail .record-entry,.record-detail article.panel {padding:12px 16px;border-radius:16px;background:white;overflow-wrap:anywhere}
+.record-detail h3 + p,.record-detail .record-entry > div {margin-top:8px}
+.record-detail p,.record-detail small {color:#777481;white-space:pre-line}
+.record-detail audio {max-width:100%}
+.record-detail .detail-action {justify-self:start;padding:8px 16px;border-radius:20px;background:#d6e9ff;color:#456987;font:700 13px/20px var(--body)}
+.record-hub-control {text-decoration:none}
+.goods-review .review-purchase {display:inline-block;margin-inline-start:8px;color:#9c98a5;font:400 11px/16px var(--body);white-space:nowrap}

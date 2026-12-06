@@ -60,7 +60,7 @@ function goodsReviewCarousel(){
  ];
  const cards=reviews.map(([id,body])=>{
   const product=D.products.find(item=>item.id===id);
-  return link('goods/'+id,img('prepare-'+id+'.png','')+'<div><strong>'+product.name+'</strong><p>'+body+'</p></div>','goods-review');
+  return link('goods/'+id,img('prepare-'+id+'.png','')+'<div><strong>'+product.name+'</strong>'+(id==='pendant'?'<small class="review-purchase">[j***y님/1208 구매]</small>':'')+'<p>'+body+'</p></div>','goods-review');
  }).join('');
  return `<section class="goods-reviews" aria-label="구매 후기"><div class="goods-reviews-bar"><h3>구매 후기</h3><div class="goods-review-controls"><button type="button" data-prev aria-label="이전 후기">‹</button><button type="button" data-play aria-label="자동 넘김 일시정지">Ⅱ</button><button type="button" data-next aria-label="다음 후기">›</button></div></div><div class="goods-review-track">${cards}</div></section>`;
 }
@@ -124,7 +124,51 @@ function collectForm(){if($('#memo'))state.form.memo=$('#memo').value;if($('#hos
 function medicineDialog(){const f=state.form;modal(`<h2>복약 일정</h2><p class="muted dialog-center">처방받은 일정에 맞춰 기록해 주세요.</p><label>언제까지 먹나요?<input type="date" id="med-until" value="${f.until}"></label><div class="wheel-row" style="margin:20px 0">${[['times','하루 횟수',['1','2','3','4'],f.times,'회'],['meal','식사 기준',['식전','식후','식사와 무관'],f.meal,''],['minutes','간격',['0','15','30','60'],f.minutes,'분']].map(([id,label,values,current,suffix])=>`<div><div class="wheel-label">${label}</div><div class="wheel-column" id="wheel-${id}" role="listbox" aria-label="${label}">${values.map(v=>`<button type="button" role="option" aria-selected="${current===v}" class="wheel-option" data-wheel="${id}" data-value="${v}">${v+suffix}</button>`).join('')}</div></div>`).join('')}</div>${action('medicine-done','적용하기')}`);state.medDraft={...f};requestAnimationFrame(()=>document.querySelectorAll('.wheel-column').forEach(el=>{const sel=el.querySelector('[aria-selected=true]');el.scrollTop=sel.offsetTop-el.offsetTop-(el.clientHeight-sel.clientHeight)/2}));document.querySelectorAll('.wheel-column').forEach(el=>el.addEventListener('scroll',()=>{clearTimeout(el.scrollTimer);el.scrollTimer=setTimeout(()=>{const rect=el.getBoundingClientRect(),cy=rect.top+rect.height/2;let closest=[...el.children].sort((a,b)=>Math.abs(a.getBoundingClientRect().top+20-cy)-Math.abs(b.getBoundingClientRect().top+20-cy))[0];selectWheel(closest,false)},100)}))}
 function selectWheel(el,scroll=true){if(!el)return;state.medDraft[el.dataset.wheel]=el.dataset.value;[...el.parentNode.children].forEach(n=>n.setAttribute('aria-selected',String(n===el)));if(scroll)el.scrollIntoView({block:'center',behavior:'smooth'})}
 function confirmSave(){collectForm();if(!state.form.hospital&&!state.form.memo&&!state.form.diseases.length){toast('병명, 병원 또는 메모를 입력해 주세요.');return}modal(`<div class="dialog-center"><div class="confirm-circle">${icon('check')}</div><h2>이대로 저장할까요?</h2><p>${safe(state.form.hospital||'병원 기록')}<br><small>${state.form.diseases.map(safe).join(' · ')}</small></p><div class="button-row">${action('close','더 작성하기','btn secondary')}${action('save-record','저장하기')}</div></div>`)}
-function timeline(){header('Timeline',{back:'record'});return `<div class="content-narrow"><div class="row between"><h2>우리의 기록</h2>${link('hospital','+ 병원 기록','chip active')}</div><p class="subtitle">오늘의 작은 기록도 오래 곁에 남아요.</p>${state.records.length?state.records.slice().reverse().map((r,i)=>`<article class="panel"><div class="row between"><strong>${safe(r.kind||'병원 기록')}</strong><small>${new Date(r.created).toLocaleDateString('ko-KR')}</small></div><h3 style="margin-top:12px">${safe(r.hospital||r.title||'보리의 하루')}</h3><p>${(r.diseases||[]).map(safe).join(' · ')}</p><p style="white-space:pre-line">${safe(r.memo)}</p>${r.until?`<p class="hint">${safe(r.until)}까지 · 하루 ${safe(r.times)}회 · ${safe(r.meal)} ${safe(r.minutes)}분</p>`:''}<div class="photo-list">${(r.photos||[]).map(s=>`<img src="${s}" alt="기록 사진">`).join('')}</div>${r.audio?`<audio controls src="${r.audio}" style="width:100%;margin-top:12px"></audio>`:''}<div class="row section-space">${r.kind==='병원 기록'?action('edit-record','수정하기','text-btn',`data-value="${r.id}"`):''}${action('delete-record','삭제','text-btn',`data-value="${r.id}"`)}</div></article>`).join(''):`<div class="empty">${img('daily-record-3d.png')}<h2>첫 번째 기록을 남겨볼까요?</h2><p class="muted">병원에서 들었던 이야기부터 적어보세요.</p>${link('hospital','병원 기록 남기기')}</div>`}<p class="hint">지금은 이 기기에 저장한 기록을 보여드려요.</p></div>`}
+function recordCategory(record){
+ return record.kind==='병원 기록'?'병원':record.kind==='편지'?'특별한 날':'일상';
+}
+const timelineChips=['전체','일상','병원','특별한 날'];
+const albumChips=['날짜별','장소별','애착 물건','소리 앨범'];
+const importChips=['갤러리 자동 인식','웹 · 클라우드','가족에게 받기'];
+function detailChips(labels,selected,handler){
+ return '<div class="record-hub-chips">'+labels.map(label=>action(handler,label,'record-hub-chip','data-value="'+label+'" aria-pressed="'+(selected===label)+'"')).join('')+'</div>';
+}
+function detailPage(title,body,warm=false){
+ header(title,{back:'record'});
+ return '<div class="record-hub record-detail"><section class="'+(warm?'record-hub-memory':'')+'">'+body+'</section></div>';
+}
+function recordArticle(r){return `<article class="panel"><div class="row between"><strong>${safe(r.kind||'병원 기록')}</strong><small>${new Date(r.created).toLocaleDateString('ko-KR')}</small></div><h3 style="margin-top:12px">${safe(r.hospital||r.title||'보리의 하루')}</h3><p>${(r.diseases||[]).map(safe).join(' · ')}</p><p style="white-space:pre-line">${safe(r.memo)}</p>${r.until?`<p class="hint">${safe(r.until)}까지 · 하루 ${safe(r.times)}회 · ${safe(r.meal)} ${safe(r.minutes)}분</p>`:''}<div class="photo-list">${(r.photos||[]).map(s=>`<img src="${s}" alt="기록 사진">`).join('')}</div>${r.audio?`<audio controls src="${r.audio}" style="width:100%;margin-top:12px"></audio>`:''}<div class="row section-space">${r.kind==='병원 기록'?action('edit-record','수정하기','text-btn',`data-value="${r.id}"`):''}${action('delete-record','삭제','text-btn',`data-value="${r.id}"`)}</div></article>`}
+function timeline(){
+ const filter=state.recordFilter||'전체';
+ const records=state.records.slice().reverse().filter(r=>filter==='전체'||recordCategory(r)===filter);
+ let list=records.map(recordArticle).join('');
+ if(!state.records.length&&['일상','전체'].includes(filter)){
+  list='<h3>2026. 11. 25</h3>'+[['햇살 아래서 꾸벅꾸벅','일상 · 사진 3장 · 오후 2:30'],['보리의 골골송','일상 · 소리 00:18 · 오전 11:20']].map(([title,info])=>'<article class="record-entry"><h3>'+title+'</h3><p>'+info+'</p></article>').join('');
+ }
+ return detailPage('Timeline',detailChips(timelineChips,filter,'record-filter')+(list||'<p>아직 이 분류의 기록이 없어요.</p>')+action('record-add','새 기록 추가','detail-action'));
+}
+function albumPage(){
+ const selected=state.albumFilter||albumChips[0],sounds=selected==='소리 앨범';
+ const groups=new Map();
+ for(const r of state.records.slice().reverse()){
+  if(sounds?!r.audio:!r.photos?.length)continue;
+  if(selected==='애착 물건'&&!r.favoriteItem&&!r.tags?.includes('애착 물건'))continue;
+  const key=selected==='장소별'?(r.location||r.hospital||'장소 미지정'):selected==='날짜별'?new Date(r.created).toLocaleDateString('ko-KR'):selected;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(sounds?'<p>'+safe(r.title||'보리의 소리')+'</p><audio controls src="'+safe(r.audio)+'"></audio>':r.photos.map(src=>'<img src="'+safe(src)+'" alt="'+safe(r.title||'기록 사진')+'">').join(''));
+ }
+ const list=[...groups].map(([label,items])=>'<article class="record-entry"><h3>'+safe(label)+'</h3><div class="'+(sounds?'record-sounds':'photo-list')+'">'+items.join('')+'</div></article>').join('');
+ return detailPage('Albums',detailChips(albumChips,selected,'album-filter')+(list||'<p>아직 이 앨범에 모아둔 '+(sounds?'소리가':'사진이')+' 없어요.</p>')+action(sounds?'quick-sound':'quick-photo',sounds?'소리 추가하기':'사진 추가하기','detail-action'));
+}
+function memoryPage(){
+ const cards=state.records.filter(r=>r.kind==='메모'||r.kind==='편지').reverse().map(r=>'<article class="record-entry"><h3>'+safe(r.title||'보리의 기억')+'</h3><p>'+safe(r.memo)+'</p></article>').join('');
+ return detailPage('Memory Cards','<div><h3>사진이 없어도, 기억은 남아요</h3><p>처음 만난 날의 표정이나 작은 습관을<br>짧은 이야기로 간직해 보세요.</p></div>'+cards+action('quick-memo','카드 쓰기','detail-action'),true);
+}
+function importPage(){
+ const selected=state.importFilter||importChips[0];
+ const copy=['기기에 저장된 사진을 골라주세요.','클라우드에 있는 사진은 기기에 내려받은 뒤 추가해 주세요.','가족에게 받은 사진을 기기에 저장한 뒤 추가해 주세요.'];
+ return detailPage('Import','<h3>이전 사진도 함께 모아보세요</h3>'+detailChips(importChips,selected,'import-filter')+'<p>'+copy[importChips.indexOf(selected)]+'</p>'+action('quick-photo','사진 불러오기','detail-action'));
+}
 function news(){header('Card News',{back:'home'});const items=state.newsTab==='저장한 글'?D.articles.filter(x=>state.saved.includes(x.id)):D.articles;return `<div class="news-page content-narrow"><p class="news-subtitle">우리의 오늘을 더 다정하게</p><button data-action="notifications" class="news-notification"><strong>새로운 이야기가 도착하면 알려드릴까요?</strong><span>카드뉴스 알림 받기　›</span></button><a href="#/article/farewell" class="news-pick"><span class="pick-label">TODAY’S PICK</span>${img('editorial-farewell.png','크림색 추모함과 하얀 꽃','news-pick-art')}<h2>우리 아이와의<br>마지막 인사를 준비해요</h2><p># 장례 가이드　·　차근차근 알아보기　›</p></a><div class="tabs editorial-tabs" role="tablist" aria-label="카드뉴스 분류">${['추천','전체','저장한 글'].map(t=>action('news-tab',t,state.newsTab===t?'active':'',`data-value="${t}" role="tab" aria-selected="${state.newsTab===t}"`)).join('')}</div><div class="news-list" role="tabpanel" aria-label="${state.newsTab}">${items.map(a=>`<a href="#/article/${a.id}" class="article-row"><div class="article-text"><small>${a.date}</small><h3>${a.listTitle||a.title}</h3><span class="tag"># ${a.tag}</span></div><span class="article-thumb thumb-${a.id}">${img(a.asset,a.title)}</span></a>`).join('')||'<div class="empty">아직 저장한 글이 없어요.<br>카드뉴스에서 책갈피를 눌러보세요.</div>'}</div><p class="news-footer">지금의 기록부터 마지막 인사까지, 곁에서 함께해요.</p></div>`}
 function methodCards(){return D.methods.map((m,i)=>`<section class="method"><span class="method-number">0${i+1}</span><h3>${m.title}</h3><small>${m.sub}</small><p>${m.text}</p><p>${m.note}</p></section>`).join('')}
 const source=`<p class="source">출처: <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=4&cciNo=1&cnpClsNo=1&csmSeq=1809&popMenu=ov" target="_blank" rel="noopener">찾기쉬운 생활법령정보 · 반려동물 사체처리 안내</a><br>실제 이용 전 관할 지자체·병원·시설에 확인하세요.</p>`;
@@ -145,7 +189,7 @@ function goods(id){const p=D.products.find(x=>x.id===id)||D.products[0];state.an
 function placeholder(tab){const title={together:'Together',my:'My'}[tab];header(title,{root:true});return `<div class="content-narrow empty">${img('bori-simplified.png','보리')}<h2>곧, 더 많은 순간을 함께해요</h2><p class="subtitle">${title} 탭은 다음 시나리오에서 이어질 예정이에요.</p>${link('home','보리의 방으로')}</div>`}
 function favorites(){header('관심시설',{back:'facility'});return `<div class="content-narrow favorites-page"><h1>마음에 둔 곳을 모아봤어요</h1><p class="subtitle">준비가 되면, 천천히 다시 살펴보세요.</p>${read('venueSaved',false)?`<a href="#/facility" class="favorite-card">${img(D.photos.facility[0],'곁 반려동물 장례식장')}<div><span>관심시설 01</span><h2>곁 반려동물 장례식장</h2><p>개별 추모실 · 장례 상담</p><strong>시설 상세 보기 ›</strong></div></a>`:`<div class="empty">아직 등록한 관심시설이 없어요.<br>마음에 드는 시설을 저장해 보세요.</div>${link('options','내 근처 장례식장 찾기')}`}</div>`}
 const routes={favorites,home,room:boriRoom,prepare,hospital,record:recordHome,news,guide,checklist,options,map,facility,together,my:()=>placeholder('my')};
-function render(){disposeGoodsReviews?.();disposeGoodsReviews=null;liveMap?.remove();liveMap=null;const previousScreen=document.body.dataset.screen;clearTimeout(petExpressionTimer);petExpressionTimer=null;room3DToken++;room3D?.dispose();room3D=null;if($('#dialog').open)closeModal();const r=route(),[name,id]=r.split('/');const root=['home','prepare','record','together','my'].includes(name);document.body.classList.toggle('detail',!root);document.body.dataset.screen=name;nav(root?name:name==='room'?'home':['hospital'].includes(name)?'record':'prepare');let html;if(name==='article')html=article(id);else if(name==='goods')html=goods(id);else if(name==='product-photos')html=productPhotos(id);else if(r==='record/timeline')html=timeline();else if(r==='checklist/supplies')html=supplies();else html=(routes[name]||home)();$('#main').innerHTML=html;document.title=`${$('#header h1').textContent} · 곁`;window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));bindPage();if(name==='options'&&(previousScreen==='prepare'||!sessionStorage.getItem('gyeot:intro:v2')))optionsIntro();if(name==='goods'){$('.product-card.active')?.scrollIntoView({block:'nearest',inline:'center'});window.scrollTo(0,0)} }
+function render(){disposeGoodsReviews?.();disposeGoodsReviews=null;liveMap?.remove();liveMap=null;const previousScreen=document.body.dataset.screen;clearTimeout(petExpressionTimer);petExpressionTimer=null;room3DToken++;room3D?.dispose();room3D=null;if($('#dialog').open)closeModal();const r=route(),[name,id]=r.split('/');const root=['home','prepare','record','together','my'].includes(name);const recordDetail=name==='record'&&Boolean(id);document.body.classList.toggle('detail',!root||recordDetail);document.body.dataset.screen=recordDetail?'record-detail':name;nav(root?name:name==='room'?'home':['hospital'].includes(name)?'record':'prepare');let html;if(name==='article')html=article(id);else if(name==='goods')html=goods(id);else if(name==='product-photos')html=productPhotos(id);else if(recordDetail)html=({timeline,albums:albumPage,'memory-cards':memoryPage,import:importPage}[id]||recordHome)();else if(r==='checklist/supplies')html=supplies();else html=(routes[name]||home)();$('#main').innerHTML=html;document.title=`${$('#header h1').textContent} · 곁`;window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));bindPage();if(name==='options'&&(previousScreen==='prepare'||!sessionStorage.getItem('gyeot:intro:v2')))optionsIntro();if(name==='goods'){$('.product-card.active')?.scrollIntoView({block:'nearest',inline:'center'});window.scrollTo(0,0)} }
 function bindPage(){bindGoodsReviews();bindMemoryDrag();if($('#live-map'))liveMap=window.mountVenueMap?.($('#live-map'));const modelHost=$('.bori-model');if(modelHost){const token=room3DToken;import('./bori-3d.js?v=room-hearts').then(m=>m.mountBori(modelHost)).then(view=>{if(token!==room3DToken)view.dispose();else room3D=view;}).catch(()=>{modelHost.dataset.mode='fallback';});}const form=$('#hospital-form');if(form){form.addEventListener('submit',e=>{e.preventDefault();confirmSave()});$('#memo').addEventListener('input',collectForm);$('#hospital-choice').addEventListener('change',collectForm);$('#photo-upload').addEventListener('change',e=>uploadPhotos(e.target.files));$('#hospital-search').addEventListener('input',e=>{const q=e.target.value.trim();$('#search-results').innerHTML=q?`<button type="button" data-action="search-disease" data-value="${safe(q)}">${icon('plus')} “${safe(q)}” 병명으로 추가</button><button type="button" data-action="search-hospital" data-value="${safe(q)}">${icon('hospital')} “${safe(q)}” 병원으로 선택</button>`:''})}const of=$('#options-form');if(of){$('#budget').addEventListener('input',e=>$('#budget-label').textContent='0원 — '+money(+e.target.value));of.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(of);state.filter={sort:fd.get('sort'),budget:+$('#budget').value,services:fd.getAll('service')};write('filter',state.filter);go('map')})}document.querySelectorAll('[data-check]').forEach(c=>c.addEventListener('change',()=>{const i=+c.dataset.check;state.checks=c.checked?[...new Set([...state.checks,i])]:state.checks.filter(x=>x!==i);write('checks',state.checks);const y=scrollY;render();window.scrollTo(0,y)}));document.querySelectorAll('[data-supply]').forEach(c=>c.addEventListener('change',()=>{let v=read('supplies',[]),i=+c.dataset.supply;write('supplies',c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i))}));}
 async function uploadPhotos(files){const selected=[...files].slice(0,6-state.form.photos.length);if(!selected.length){toast('사진은 최대 6장까지 첨부할 수 있어요.');return}for(const file of selected){if(!file.type.startsWith('image/'))continue;try{const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(bitmap.width,bitmap.height));canvas.width=bitmap.width*scale;canvas.height=bitmap.height*scale;canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);state.form.photos.push(canvas.toDataURL('image/jpeg',.75));bitmap.close()}catch{toast('이 사진은 읽을 수 없어요. JPG 또는 PNG를 선택해 주세요.')}}if($('#photos'))$('#photos').innerHTML=photoPreviews()}
 function addDisease(t){if(!state.form.diseases.includes(t))state.form.diseases.push(t);$('#disease-chips').innerHTML=diseaseChips()}
@@ -155,14 +199,13 @@ function birthdayDays(){const value=read('birthday','');if(!value)return 48;cons
 function recordHome(){
  header('Record',{root:true});
  const filter=state.recordFilter||'전체';
- const records=state.records.slice().reverse().filter(r=>filter==='전체'||(filter==='병원'?r.kind==='병원 기록':filter==='특별한 날'?r.kind==='편지':r.kind!=='병원 기록')).slice(0,3);
+ const records=state.records.slice().reverse().filter(r=>filter==='전체'||recordCategory(r)===filter).slice(0,3);
  const row=(title,info,thumb)=>link('record/timeline','<span class="record-hub-thumb">'+thumb+'</span><span><strong>'+safe(title)+'</strong><small>'+safe(info)+'</small></span>','record-hub-row');
  let rows=records.map(r=>row(r.title||r.hospital||'보리의 하루',r.kind+' · '+new Date(r.created).toLocaleDateString('ko-KR'),r.photos?.[0]?'<img src="'+safe(r.photos[0])+'" alt="기록 사진">':icon(r.kind==='병원 기록'?'hospital':'memo'))).join('');
  if(!state.records.length&&['전체','일상'].includes(filter)){
   rows=row('햇살 아래서 꾸벅꾸벅','일상 · 사진 3장 · 오후 2:30','')+row('보리의 골골송','일상 · 소리 00:18 · 오전 11:20','').repeat(2);
  }
  const chip=(handler,label,extra='')=>action(handler,label,'record-hub-chip',extra);
- const control=(handler,label,plus=false)=>action(handler,plus?'＋':'›','record-hub-control','aria-label="'+label+'"');
  const heading=(title,button)=>'<div class="record-hub-heading"><h2>'+title+'</h2>'+button+'</div>';
  return `<div class="record-hub">
   <section class="record-intro"><h3>보리의 순간을 모아요</h3><p>사진부터 소리, 사진 없는 기억까지</p><small>우리만의 아카이브</small>${img('record-archive-figma.png','')}</section>
@@ -172,15 +215,15 @@ function recordHome(){
    <div class="record-hub-list">${rows||'<p>아직 이 분류의 기록이 없어요.</p>'}</div>
    ${action('record-add','＋','record-hub-control add-record','aria-label="새 기록 추가"')}
   </section>
-  <section>${heading('Albums',control('albums','사진 앨범 모아 보기'))}
-   <div class="record-hub-chips">${['날짜별','장소별','애착 물건'].map(t=>chip('albums',t,'data-value="'+t+'"')).join('')}${chip('sound-album','소리 앨범')}</div>
+  <section>${heading('Albums',link('record/albums','<span aria-hidden="true">›</span><span class="sr-only">앨범 전체 보기</span>','record-hub-control'))}
+   <div class="record-hub-chips">${['날짜별','장소별','애착 물건'].map(t=>chip('albums',t,'data-value="'+t+'"')).join('')}${chip('albums','소리 앨범','data-value="소리 앨범"')}</div>
   </section>
-  <section class="record-hub-memory">${heading('Memory Cards',control('quick-memo','카드 쓰기',true))}
+  <section class="record-hub-memory">${heading('Memory Cards',link('record/memory-cards','<span aria-hidden="true">＋</span><span class="sr-only">기억 카드 열기</span>','record-hub-control'))}
    <h3>사진이 없어도, 기억은 남아요</h3><p>처음 만난 날의 표정이나 작은 습관을<br>짧은 이야기로 간직해 보세요.</p>
   </section>
-  <section>${heading('Import',control('quick-photo','사진 불러오기'))}
+  <section>${heading('Import',link('record/import','<span aria-hidden="true">›</span><span class="sr-only">사진 가져오기 열기</span>','record-hub-control'))}
    <h3>이전 사진도 함께 모아보세요</h3>
-   <div class="record-hub-chips">${chip('quick-photo','갤러리 자동 인식')}${chip('cloud-info','웹 · 클라우드')}${chip('family-import','가족에게 받기')}</div>
+   <div class="record-hub-chips">${importChips.map(t=>chip('open-import',t,'data-value="'+t+'"')).join('')}</div>
    <div class="record-hub-progress" aria-label="클라우드 연결 진행률 표시 예시"><div class="record-hub-gauge"><svg viewBox="0 0 96 60" aria-hidden="true"><path d="M4 52a44 44 0 0 1 88 0" fill="none" stroke="#dce6ef" stroke-width="4"/><path d="M4 52a44 44 0 0 1 88 0" fill="none" stroke="#aed3fe" stroke-width="4" pathLength="100" stroke-dasharray="74 100" stroke-linecap="round"/></svg><strong>74%</strong></div><div><h3>이만큼 사진을 받았어요</h3><p>클라우드 연결 시 %로 연결 정도를 확인해요</p></div></div>
   </section></div>`;
 }
@@ -192,9 +235,10 @@ const handlers={
  'room-toy':e=>{const on=e.getAttribute('aria-pressed')!=='true';e.setAttribute('aria-pressed',String(on));$('#room-toy-slot').innerHTML=on?img('bori-mouse-toy.png','보리의 회색 생쥐 장난감','room-toy'):''},
  'record-filter':e=>{state.recordFilter=e.dataset.value;const y=scrollY;render();scrollTo(0,y)},
  'record-add':()=>modal(`<h2>어떤 순간을 남길까요?</h2><div class="menu-list">${action('quick-photo','사진','')}${action('quick-sound','소리','')}${action('quick-memo','메모','')}${link('hospital','병원 기록','')}</div>`),
- albums:()=>{const photos=state.records.flatMap(r=>r.photos||[]);modal(`<h2>사진 앨범</h2>${photos.length?`<div class="photo-list">${photos.map(src=>`<img src="${src}" alt="저장한 사진">`).join('')}</div>`:'<p>아직 모아둔 사진이 없어요.</p>'}${action('quick-photo','사진 추가하기')}`)},
- 'sound-album':()=>{const sounds=state.records.filter(r=>r.audio);modal(`<h2>소리 앨범</h2>${sounds.length?sounds.map(r=>`<p>${safe(r.title||'보리의 소리')}</p><audio controls src="${r.audio}" style="width:100%"></audio>`).join(''):'<p>아직 모아둔 소리가 없어요.</p>'}${action('quick-sound','소리 추가하기')}`)},
- 'cloud-info':()=>modal(`<h2>클라우드에서 불러오기</h2><p>클라우드 계정 연결은 다음 단계에서 제공돼요. 지금은 기기에 있는 사진을 추가할 수 있어요.</p>${action('quick-photo','기기 사진 추가하기')}`),
+ albums:e=>{state.albumFilter=e.dataset.value||albumChips[0];go('record/albums')},
+ 'album-filter':e=>{state.albumFilter=e.dataset.value;render()},
+ 'open-import':e=>{state.importFilter=e.dataset.value;go('record/import')},
+ 'import-filter':e=>{state.importFilter=e.dataset.value;render()},
  'family-import':()=>modal(`<h2>가족의 사진도 함께 모아요</h2><p>가족에게 받은 사진을 기기에 저장한 뒤 추가해 주세요.</p>${action('quick-photo','받은 사진 추가하기')}`),
  'special-day':()=>modal(`<h2>특별한 날</h2><div class="dialog-fields"><label>보리의 생일<input type="date" id="birthday-date" value="${safe(read('birthday',''))}"></label><label>기억할 날<input type="date" id="memorial-date" value="${safe(read('memorialDate',''))}"></label></div>${action('save-special','날짜 저장하기')}`),
  'save-special':()=>{if(write('birthday',$('#birthday-date').value)&&write('memorialDate',$('#memorial-date').value)){closeModal();render();toast('특별한 날을 저장했어요.')}},
@@ -210,7 +254,7 @@ const handlers={
  toy:e=>{state.toy=!state.toy;e.setAttribute('aria-pressed',String(state.toy));$('#toy-slot').innerHTML=state.toy?img('bori-mouse-toy.png','보리의 회색 생쥐 장난감','toy home-mouse-toy'):''},
  memory:()=>modal(`<h2>1년 전 오늘</h2>${img('bori-simplified.png','보리','modal-art')}<p class="dialog-center">보리와 함께한 소중한 순간.<br>오늘의 기억도 기록으로 남겨보세요.</p>${action('quick-memo','오늘의 기억 남기기')}`),
  'quick-memo':()=>quickDialog('memo'),'quick-photo':()=>quickDialog('photo'),'quick-sound':()=>quickDialog('sound'),
- 'quick-save':async()=>{const title=$('#quick-title').value.trim(),memo=$('#quick-text').value.trim(),file=$('#quick-file')?.files[0];if(!title&&!memo&&!file){toast('남길 이야기나 파일을 추가해 주세요.');return}const r={id:Date.now(),created:new Date().toISOString(),kind:{memo:'메모',photo:'사진',sound:'소리'}[state.quickKind],title,memo};if(file){if(file.size>3*1024*1024){toast('파일은 3MB 이하로 선택해 주세요.');return}const data=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(file)});if(state.quickKind==='sound')r.audio=data;else r.photos=[data]}const records=[...state.records,r];if(write('records',records)){state.records=records;closeModal();go('record');toast('오늘의 순간을 기록했어요.')}},
+ 'quick-save':async()=>{const title=$('#quick-title').value.trim(),memo=$('#quick-text').value.trim(),file=$('#quick-file')?.files[0];if(!title&&!memo&&!file){toast('남길 이야기나 파일을 추가해 주세요.');return}const r={id:Date.now(),created:new Date().toISOString(),kind:{memo:'메모',photo:'사진',sound:'소리'}[state.quickKind],title,memo};if(file){if(file.size>3*1024*1024){toast('파일은 3MB 이하로 선택해 주세요.');return}const data=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(file)});if(state.quickKind==='sound')r.audio=data;else r.photos=[data]}const records=[...state.records,r];if(write('records',records)){state.records=records;closeModal();go(route().startsWith('record/')?route():'record');toast('오늘의 순간을 기록했어요.')}},
  disease:e=>{const v=e.dataset.value;state.form.diseases=state.form.diseases.includes(v)?state.form.diseases.filter(x=>x!==v):[...state.form.diseases,v];$('#disease-chips').innerHTML=diseaseChips()},
  'custom-disease':()=>modal(`<h2>병명 직접 입력</h2><input id="custom-disease" type="text" placeholder="예: 정기 검진" maxlength="40"><div class="section-space">${action('add-disease','추가하기')}</div>`),
  'add-disease':()=>{const v=$('#custom-disease').value.trim();if(!v)return;addDisease(v);closeModal()},
