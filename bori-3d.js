@@ -15,7 +15,7 @@ export async function mountBori(host) {
   renderer.setClearColor(0x000000,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.45;
+  renderer.toneMappingExposure=1.32;
   const canvas=renderer.domElement;
   canvas.setAttribute('aria-hidden','true');host.append(canvas);
   const scene=new THREE.Scene();

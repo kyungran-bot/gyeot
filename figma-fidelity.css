@@ -84,3 +84,6 @@ body[data-screen] #header:has(.page-title)>.icon-btn svg{display:block;vertical-
 
 /* Set the curled pose lower on the cushion without clipping the model inside its canvas. */
 .bori-model[data-model="bori-white-kitten.glb"] canvas { transform: translateY(2%); }
+
+.bori-stage > .heart { top: 36%; left: 58%; z-index: 2; }
+.bori-stage:has(.bori-model[data-model="bori-white-kitten.glb"]) > .heart { top: 53%; }
