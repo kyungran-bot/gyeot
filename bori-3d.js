@@ -30,11 +30,12 @@ export async function mountBori(host) {
     const size = model.userData.dimensions;
     const diameter = Math.hypot(size.x, size.z);
     model.scale.setScalar(0.94 * Math.min((camera.right-camera.left)/diameter, (camera.top-camera.bottom)/size.y));
-    model.position.y = 0;
+    model.userData.floorOffset = camera.bottom * 0.94 + size.y * model.scale.y / 2;
+    model.position.y = model.userData.floorOffset;
   }
   function resize(){const {width,height}=host.getBoundingClientRect();if(!width||!height)return;renderer.setSize(width,height,false);const halfH=1.14,halfW=halfH*width/height;camera.left=-halfW;camera.right=halfW;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();fitModel();requestDraw();}
   const observer=new ResizeObserver(resize);observer.observe(host);
-  function stop(){if(animation)cancelAnimationFrame(animation);animation=null;if(model)model.position.y=0;}
+  function stop(){if(animation)cancelAnimationFrame(animation);animation=null;if(model)model.position.y=model.userData.floorOffset;}
   function change(delta){stop();yaw+=delta;requestDraw();}
   let pointer=null, startX=0, startY=0, moved=false;
   host.addEventListener('pointerdown', e => {
@@ -59,7 +60,7 @@ export async function mountBori(host) {
   host.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home'){yaw=0;requestDraw();}else change(e.key==='ArrowLeft'?-.25:.25);}},{signal});
   const api={
     turn(){if(!model)return;stop();const start=yaw,duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1800,t0=performance.now();function tick(t){if(disposed)return;const p=duration?Math.min(1,(t-t0)/duration):1;yaw=start+Math.PI*2*(p*p*(3-2*p));draw();animation=p<1?requestAnimationFrame(tick):null;}animation=requestAnimationFrame(tick);},
-    pet(){if(!model)return;stop();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now();function tick(t){if(disposed)return;const p=Math.min(1,(t-t0)/600);model.position.y=Math.sin(p*Math.PI)*.045;draw();animation=p<1?requestAnimationFrame(tick):null;}animation=requestAnimationFrame(tick);},
+    pet(){if(!model)return;stop();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now();function tick(t){if(disposed)return;const p=Math.min(1,(t-t0)/600);model.position.y=model.userData.floorOffset+Math.sin(p*Math.PI)*.045;draw();animation=p<1?requestAnimationFrame(tick):null;}animation=requestAnimationFrame(tick);},
     dispose() {
       if (disposed) return;
       disposed=true; stop(); abort.abort(); observer.disconnect();
