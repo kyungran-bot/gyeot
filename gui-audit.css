@@ -83,8 +83,8 @@ body[data-screen=article] .app-shell{background:linear-gradient(#eaf5ff 0 59px,#
 .checklist-page .preparation-art{width:286px;height:171px;margin:0 auto 20px}.checklist-progress-label{font-size:14px;line-height:22px}.checklist-page .progress{margin:13px 0 24px}
 .checklist-page .check-grid{gap:12px;grid-template-columns:minmax(0,1fr)}.checklist-page .check-card{min-height:79px;padding:14px;gap:12px;align-items:center;border-radius:18px}.checklist-page .check-card input{width:15px;height:15px;margin:0}.checklist-page .check-card h3{font-size:14px;line-height:21px}.checklist-page .check-card p{font-size:11px;line-height:17px;margin-top:4px}.check-detail{margin-left:auto;flex-shrink:0}.check-detail .icon{width:16px;height:16px}.checklist-page .sticky-action{position:static;margin-top:35px;padding:0;background:none}.checklist-page .btn{height:48px;min-height:48px;color:white}.checklist-help{font-size:11px;line-height:17px;text-align:center;margin-top:17px}
 .options-page .lead{font-size:23px;line-height:35px;margin:12px 0 6px}.options-page .subtitle{font-size:12px;line-height:18px;margin-bottom:23px}.options-page h2{font:700 15px/23px var(--body);margin:0 0 8px}.options-page .option-list{gap:8px}.options-page .option-list label{height:44px;padding:10px 14px;border-radius:16px;background:#eef6ff;font-size:13px}.options-page .option-list .icon{width:20px;height:20px}.options-page .option-list input{width:15px;height:15px}.budget-section{margin:22px 0}.budget-section h2{margin:0 0 8px}#budget-label{font-size:18px;line-height:27px;text-align:center;font-weight:700;margin:0}.budget-track{height:44px;display:flex;align-items:center;position:relative;margin-top:0}.budget-track>span{width:24px;height:24px;border:2px solid #aed3fe;border-radius:50%;position:absolute;left:1px;background:#fff;z-index:1;pointer-events:none}.budget-track .budget{margin:0 0 0 11px;width:calc(100% - 11px);height:4px;appearance:none;background:#aed3fe;border-radius:4px}.budget::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border:2px solid #aed3fe;background:white;border-radius:50%;cursor:pointer}.budget-section small{font-size:10px;line-height:15px;display:block;margin-top:1px}.options-hint{font-size:11px;line-height:17px;margin-top:-6px;margin-bottom:11px;color:#92959c}.options-page .service-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.options-page .service-options label{min-height:34px;padding:7px 8px;display:flex;gap:5px;align-items:center;font-size:11px;line-height:18px}.service-options input{width:12px;height:12px;margin:0;flex-shrink:0}.options-page .sticky-action{position:static;margin-top:23px;padding:0;background:none}.options-page .btn{height:48px;min-height:48px;color:white}
-@media(max-width:899px){
- body.detail:not([data-screen=room]):not([data-screen=hospital]):not([data-screen=facility]) .app-shell{padding-inline:24px}
+@container app-frame (max-width:899px){
+ body.detail:not([data-screen=room]):not([data-screen=hospital]):not([data-screen=facility]):not([data-screen=favorites]):not([data-screen=record-detail]) .app-shell{padding-inline:24px}
  body.detail #header>.icon-btn:first-child{margin-left:-4px}
  body[data-screen=hospital] #header>.icon-btn:first-child,body[data-screen=room] #header>.icon-btn:first-child{margin-left:0}
  body[data-screen=home] #header,body[data-screen=prepare] #header,body[data-screen=together] #header,body[data-screen=record] #header{align-items:flex-start;position:relative;gap:22px}
@@ -116,10 +116,10 @@ body[data-screen=article] .app-shell{background:linear-gradient(#eaf5ff 0 59px,#
  body[data-screen=goods] #header{height:51px}.product-stage{min-height:314px;height:314px;margin-inline:-8px;padding:14px 10px 10px}.product-stage .product-art{height:250px}.product-stage .turn-controls{height:30px;font-size:12px}.product-stage .icon-btn{height:30px;min-width:30px}.product-stage .wear-preview{height:240px}
  body[data-screen=goods] .lead{font-size:24px;line-height:34px;margin:9px 0 11px}.product-stage+h3{font-size:16px;line-height:22px;margin:14px 0 12px}.product-carousel{padding:0 28px 0 0;height:102px;margin-right:-24px;gap:10px}.product-card{flex-basis:104px;border-radius:16px;font-size:12px;line-height:18px;padding:8px 6px}.product-card img{width:64px;height:64px;margin-bottom:4px}.product-title{font-size:20px;line-height:28px;margin:18px 0 4px}.product-info>.muted{font-size:12px;line-height:17px}.price-row{gap:8px;margin:13px 0 12px;line-height:28px}.price-row strong,.discount{font-size:20px}.price-row del{font-size:16px}.product-description{font-size:16px;line-height:24px;margin:0 0 16px}.product-info>.panel{padding:0;background:none;border-radius:0;margin:0 0 16px;font-size:12px}.product-info>.sticky-action{position:static;padding:0;margin-top:16px;background:none}.product-info>.sticky-action .btn{height:56px;font-size:16px;color:white}
 }
-@media(min-width:900px){
+@container app-frame (min-width:900px){
  body[data-screen=news] .content-narrow{max-width:640px}.news-pick{max-width:none}.news-pick .news-pick-art{right:32px;width:230px;height:230px;top:24px}.news-pick h2{position:relative;max-width:65%;margin-top:132px}.editorial-page{max-width:720px;margin:auto}.editorial-hero{margin:0;border-radius:0 0 28px 28px}.editorial-body{max-width:550px;margin:auto}.editorial-method p br,.editorial-intro br{display:none}.editorial-method{min-height:190px}.editorial-summary{min-height:102px}.editorial-cta{margin-top:20px}.guide-page,.checklist-page,.options-page{max-width:500px}.guide-method p{max-width:none}.news-list .article-text h3{font-size:18px}.news-notification{margin-top:32px}
 }
-@media(max-width:359px){
+@container app-frame (max-width:359px){
  .news-pick h2{font-size:21px;line-height:29px}.news-pick p{font-size:10px}.news-pick .news-pick-art{width:170px;height:170px}.news-list .article-text h3{font-size:15px;line-height:24px}.article-thumb{width:72px;height:72px}.news-list .thumb-farewell img{width:72px;height:72px}.news-list .article-row{gap:12px}.editorial-body>h1{font-size:24px;line-height:34px}.editorial-method p br,.editorial-intro br{display:none}.editorial-hero-art{max-width:100%}.editorial-hero h2{font-size:18px}.editorial-preparation p{font-size:12px}.editorial-summary p{font-size:12px}.guide-intro img{width:100px;height:100px;top:32px}.guide-intro h2{font-size:16px}.options-page .service-options{gap:7px}.options-page .service-options label{font-size:10px;padding-inline:5px}
 }
 /* Map controls sit on the map, rather than adding height above it. */
@@ -144,14 +144,14 @@ body[data-screen=facility]{background:#eef6ff}body[data-screen=facility] .app-sh
 .venue-bottom h3{font-size:20px;line-height:30px;margin-bottom:12px}.venue-bottom p{font-size:16px;line-height:24px;margin-bottom:18px}.venue-bottom .button-row{gap:12px}.venue-bottom .btn{height:56px;min-height:56px;font-size:16px;border-radius:20px}.venue-bottom .secondary{background:white}
 .supplies-page .supply-step{font-size:12px;line-height:18px;color:#7ca4cc;margin:11px 0 20px}.supplies-page .lead{font-size:28px;line-height:39px;margin:0 0 16px}.supplies-page .preparation-art{width:286px;height:194px;margin:0 auto 16px}.supply-intro{font-size:12px;line-height:19px;margin-bottom:22px}.supplies-page .stack{gap:12px}.supplies-page .field{height:54px;padding:14px;border-radius:18px;font-size:16px;font-weight:700;gap:20px}.supplies-page .field input{width:15px;height:15px;margin:0}.supplies-page .source{font-size:12px;line-height:19px;margin:24px 0 40px}.supplies-page>.btn{height:48px;min-height:48px}
 .product-attribute{display:flex;flex-wrap:wrap;gap:6px}.product-disclaimer,.product-detail-note{display:block;font-size:12px;line-height:17px;margin-top:14px}.discount{color:#ff6363}.product-stage{background:radial-gradient(ellipse at 100% 100%,#fff7e6,transparent 65%),linear-gradient(125deg,#e3f1ff,#fff)}
-@media(max-width:899px){
+@container app-frame (max-width:899px){
  body[data-screen=facility].detail .app-shell{padding-inline:20px}
  .home-side>h2{position:relative;top:-6px}
  .product-stage .wear-preview{width:182px!important;height:255px;margin-top:12px}.product-stage .wear-preview .necklace-chain{top:30%}.product-stage .wear-preview .wear-pendant{top:44%}.product-stage .turn-controls{position:absolute;bottom:8px;left:0;right:0;justify-content:center;color:#8c9eb4}.product-stage .turn-controls .icon-btn{width:24px;min-width:24px;opacity:.7}.product-info>.sticky-action{margin-top:20px}.product-info>.sticky-action .btn{color:#465d73}.product-title{font-weight:700}.product-carousel .product-card{font-weight:600}.product-card.active{color:#7196bb}
  .together-layout .walk-panel{margin-bottom:12px}.together-layout .special-panel{height:229px;margin-bottom:12px}.special-panel .hub-heading h2{position:relative;top:-6px}.walk-panel .hub-heading h2{position:relative;top:-5px}.letters-panel h2{position:relative;top:-5px}.together-layout .letters-panel{padding-inline:16px!important}.birthday-ring{width:160px;height:160px;margin-left:2px}.letter-date{width:84px;padding-right:20px}.letter-date .icon{background:#aed3fe;border-radius:50%;color:#607e9e;width:24px;height:24px;right:8px;top:10px}
 }
-@media(min-width:900px){.map-page{margin-inline:0;max-width:760px;margin:auto}.map-page .map-view{border-radius:24px}.facility-page{max-width:650px}.venue-gallery .facility-gallery button{flex-basis:60%}.venue-gallery .facility-gallery img{height:260px}.facility-tabs{margin-top:24px}.facility-section .info-table{grid-template-columns:1fr 1fr}.supplies-page{max-width:500px}}
-@media(max-width:899px){
+@container app-frame (min-width:900px){.map-page{margin-inline:0;max-width:760px;margin:auto}.map-page .map-view{border-radius:24px}.facility-page{max-width:650px}.venue-gallery .facility-gallery button{flex-basis:60%}.venue-gallery .facility-gallery img{height:260px}.facility-tabs{margin-top:24px}.facility-section .info-table{grid-template-columns:1fr 1fr}.supplies-page{max-width:500px}}
+@container app-frame (max-width:899px){
  .home-side>h2{margin-left:12px}.today-panel h2{margin-left:-8px}
  body[data-screen=prepare] .panel h2{margin-left:0}
  body[data-screen=prepare] .goods-section{height:370px;padding:2px 15px 23px}
@@ -166,18 +166,18 @@ body[data-screen=facility]{background:#eef6ff}body[data-screen=facility] .app-sh
 body[data-screen=room] #header{height:49px;gap:13px}body[data-screen=room] #header .page-title{font-size:36px;line-height:44px}
 body[data-screen=goods] #header .page-title{font-size:24px;line-height:25px}
 .anniversary-photo .anniversary-share{width:16.2917px;height:18.0165px;right:17.35px;bottom:16.5px}
-@media(max-width:899px){
+@container app-frame (max-width:899px){
  .record-layout .albums-panel{height:149.4px;min-height:149.4px;padding:18px}.albums-panel .hub-heading{height:26px;margin-bottom:14px}.albums-panel .album-sound{height:22px}
  .record-layout .memory-cards{min-height:155.4px;padding:18px}.memory-cards .hub-heading{height:29px;margin-bottom:14px}.record-layout .memory-cards h3{line-height:23px;margin:0 0 14px}.memory-cards p{font-size:13px;line-height:19px}
  .record-layout .import-panel{min-height:257.4px;padding:18px}.import-panel .hub-heading{height:28px;margin:0 0 14px}.record-layout .import-panel h3{line-height:20px;margin:0 0 14px}.import-panel>.hub-link{font-size:14px;line-height:20px;display:block}.import-panel .import-status{height:60px;margin-top:14px}
  .archive-hero:before{opacity:.25}
 }
-@media(max-width:359px){body[data-screen=room] #header .page-title{font-size:30px}}
+@container app-frame (max-width:359px){body[data-screen=room] #header .page-title{font-size:30px}}
 
 body:is([data-screen=guide],[data-screen=checklist],[data-screen=options],[data-screen=map],[data-screen=facility]) #header .page-title{font-family:var(--body);font-weight:700;transform:none}
 .guide-method{background-image:none;isolation:isolate}.guide-method:before{content:'';position:absolute;inset:0;background:url('assets/figma-room-dots.svg') center/cover;opacity:.1;z-index:-1;pointer-events:none}
 .venue-gallery>small{display:block}.facility-section#facility-2{min-height:574px}
-@media(min-width:900px){
+@container app-frame (min-width:900px){
  body[data-screen=news] #header{max-width:640px;margin-inline:auto}
  body[data-screen=article] #header{max-width:720px;margin-inline:auto;padding-inline:20px}
  body[data-screen=goods] #header{max-width:850px;margin-inline:auto}
@@ -195,7 +195,7 @@ body:is([data-screen=guide],[data-screen=checklist],[data-screen=options],[data-
 .text-btn>svg{display:block;flex-shrink:0;vertical-align:initial;transform:translateY(-1px)}
 .turn-controls>span{position:relative;top:-1px}
 .letter-date>span{position:relative;top:-3px}
-@media(min-width:900px){
+@container app-frame (min-width:900px){
  .together-layout .hub-heading h2{transform:translateY(-.18em)}
  .letters-panel h2{transform:translateY(-.18em)}
  .letter-date>.icon{top:10px}
@@ -332,7 +332,7 @@ body[data-screen=room] #header .page-title{font-size:40px;line-height:32px;color
 body:is([data-screen=hospital],[data-screen=goods]) #header .page-title{font-size:24px;line-height:25px}
 body[data-screen=article] #header .page-title{font:700 20px/21px var(--body);color:#545d68}
 .family-memories{position:relative;padding-bottom:25px}.family-subtitle{margin-bottom:0;max-width:calc(100% - 120px)}.family-invite{position:absolute;right:16px;top:66px;width:84px;height:36px;border-radius:18px;background:white;color:#8cbdf4;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}.memory-label{margin:23px 20px 18px;height:24px}.family-memories .memory-write{margin-top:18px}
-@media(max-width:359px){body[data-screen=room] #header .page-title{font-size:32px;line-height:32px}.family-invite{width:72px;right:12px}.family-memories h3{max-width:calc(100% - 100px)}}
+@container app-frame (max-width:359px){body[data-screen=room] #header .page-title{font-size:32px;line-height:32px}.family-invite{width:72px;right:12px}.family-memories h3{max-width:calc(100% - 100px)}}
 
 /* Latest Figma 3D PNG assets */
 .editorial-method{position:relative}.editorial-method .editorial-method-icon{position:absolute;right:14px;top:8px;width:80px;height:80px;object-fit:contain}.editorial-method.method-1 .editorial-method-icon{right:18px;top:12px;width:79px;height:79px}.editorial-method.method-2 .editorial-method-icon{right:18px}.editorial-method h2{position:relative;max-width:calc(100% - 66px)}
@@ -396,7 +396,7 @@ body[data-screen=prepare] .goods-section { height:auto; min-width:0; align-self:
 .record-hub > section {position:relative;min-width:0;display:grid;align-content:start;gap:16px;padding:16px;border:1px solid #e1e8f0;border-radius:26px;background:#eef6ff}
 .record-hub h2,.record-hub h3,.record-hub p,.record-hub small {margin:0}
 .record-hub h2 {font:700 20px/30px var(--body);color:#55585e}
-@media(min-width:900px){.record-hub h2 {font:400 28px/30px var(--heading)}}
+@container app-frame (min-width:900px){.record-hub h2 {font:400 28px/30px var(--heading)}}
 .record-hub h3,.record-hub-date,.record-hub-row strong {font:700 16px/24px var(--body)}
 .record-hub p:not(.record-hub-date),.record-hub small {font:400 12px/18px var(--body)}
 .record-hub .record-intro {height:132px;overflow:hidden;display:block;padding:19px;border:1px solid #aed3fe;border-radius:28px;background:radial-gradient(ellipse 85px 70px at 75% 0%,#c9e1ff99,transparent),radial-gradient(ellipse 65px 56px at 97% 80%,#c9e1ff99,transparent),#eff6fe}
@@ -430,7 +430,7 @@ body[data-screen=prepare] .goods-section { height:auto; min-width:0; align-self:
 
 body[data-screen=record-detail] #header { width:100%;max-width:358px;margin-inline:auto;align-items:center }
 body[data-screen=record-detail] #header h1 { margin:0;font:700 20px/30px var(--body) }
-@media (min-width:900px) {
+@container app-frame (min-width:900px) {
  body[data-screen=record-detail] #header h1 { font:400 28px/30px var(--heading) }
 }
 .record-detail .record-hub-chips {flex-wrap:wrap}
@@ -536,3 +536,23 @@ body.gnb-view #navigation {
 .gnb-view[data-screen=together] {--nav-frame-end:1250px}
 body.gnb-view #navigation {bottom:max(12px,env(safe-area-inset-bottom),calc(100dvh - var(--nav-frame-end,100dvh)))}
 .gnb-view .record-hub>section:nth-child(3) {padding-bottom:16px}
+
+/* Choose responsive rules from the app frame, including on desktop displays. */
+html {container:app-frame / inline-size;background:white}
+html:has(body.detail) {width:min(100%,390px);margin-inline:auto}
+body.detail {min-height:100svh}
+body.detail .app-shell {position:relative;width:100%;max-width:390px;margin-inline:auto;transform:none}
+body.detail .app-shell::before {content:"";position:absolute;inset:0 0 auto;height:59px;background:url("assets/gnb-status.png") center top/contain no-repeat;pointer-events:none}
+body.detail #navigation {max-width:360px}
+:where(body.detail,body.gnb-view) #dialog:not(.favorite-dialog):not(.facility-intro-dialog) {max-width:min(358px,calc(100% - 32px))}
+body.detail[data-screen=record-detail] .app-shell {padding-inline:16px}
+
+/* Align the back control and title together, keeping the first card at its design offset. */
+body.detail:is([data-screen=guide],[data-screen=checklist],[data-screen=options],[data-screen=map]) #header {padding-bottom:10px}
+body.detail[data-screen=article] #header {padding-bottom:18px;gap:11px}
+body.detail[data-screen=goods] #header {padding-bottom:6px}
+body.detail:is([data-screen=favorites],[data-screen=facility]) #header {padding-bottom:4px;gap:20px}
+body.detail[data-screen=hospital] #header {padding-block:0 11px;gap:16px}
+body.detail[data-screen=hospital] #header .page-title {font-size:20px;line-height:30px}
+body.detail[data-screen=room] #header {gap:16px;padding-top:8px}
+.supplies-page .supply-step:first-child {margin-top:7px}
