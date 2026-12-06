@@ -81,3 +81,6 @@ body[data-screen] #header:has(.page-title)>.icon-btn{display:inline-flex;align-i
 body[data-screen] #header:has(.page-title)>.icon-btn svg{display:block;vertical-align:initial}
 /* Genuine geometry viewer: transparent canvas over the existing room. */
 .bori-model{position:absolute;left:16.5%;top:35%;width:67%;height:52%;cursor:grab;touch-action:pan-y;z-index:1;outline-offset:-4px}.bori-model.dragging{cursor:grabbing}.bori-model canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.bori-model .room-cat{width:61%;height:100%;left:19.5%;top:0}.bori-model .room-cat[hidden]{display:none}.bori-model[data-mode=fallback]{cursor:default}.bori-stage .room-tools,.bori-stage .room-rotate,.bori-stage .room-energy{z-index:2}
+
+/* Set the curled pose lower on the cushion without clipping the model inside its canvas. */
+.bori-model[data-model="bori-white-kitten.glb"] canvas { transform: translateY(4%); }

@@ -1,6 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 
+const sideLimit = THREE.MathUtils.degToRad(110);
+
 // Demand-rendered viewer: no animation loop while idle, capped mobile resolution.
 export async function mountBori(host) {
   let disposed=false, frame=0, model, lastX=0, yaw=0, animation=null;
@@ -36,7 +38,7 @@ export async function mountBori(host) {
   function resize(){const {width,height}=host.getBoundingClientRect();if(!width||!height)return;renderer.setSize(width,height,false);const halfH=1.14,halfW=halfH*width/height;camera.left=-halfW;camera.right=halfW;camera.top=halfH;camera.bottom=-halfH;camera.updateProjectionMatrix();fitModel();requestDraw();}
   const observer=new ResizeObserver(resize);observer.observe(host);
   function stop(){if(animation)cancelAnimationFrame(animation);animation=null;if(model)model.position.y=model.userData.floorOffset;}
-  function change(delta){stop();yaw+=delta;requestDraw();}
+  function change(delta){stop();yaw=THREE.MathUtils.clamp(yaw+delta,-sideLimit,sideLimit);requestDraw();}
   let pointer=null, startX=0, startY=0, moved=false;
   host.addEventListener('pointerdown', e => {
     if (!model || !e.isPrimary || e.button !== 0) return;
@@ -57,9 +59,30 @@ export async function mountBori(host) {
   host.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat && model) toggle(); }
   }, {signal});
-  host.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home'){yaw=0;requestDraw();}else change(e.key==='ArrowLeft'?-.25:.25);}},{signal});
+  host.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home'){stop();yaw=0;requestDraw();}else change(e.key==='ArrowLeft'?-.25:.25);}},{signal});
   const api={
-    turn(){if(!model)return;stop();const start=yaw,duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1800,t0=performance.now();function tick(t){if(disposed)return;const p=duration?Math.min(1,(t-t0)/duration):1;yaw=start+Math.PI*2*(p*p*(3-2*p));draw();animation=p<1?requestAnimationFrame(tick):null;}animation=requestAnimationFrame(tick);},
+    turn() {
+      if (!model) return;
+      stop();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        yaw = yaw === 0 ? sideLimit : yaw > 0 ? -sideLimit : 0;
+        requestDraw();
+        return;
+      }
+      const firstSide = yaw > 0 ? -sideLimit : sideLimit;
+      const stops = [yaw, firstSide, -firstSide, 0];
+      const started = performance.now();
+      function sweep(now) {
+        if (disposed) return;
+        const progress = Math.min((now - started) / 1050, 3);
+        const leg = Math.min(Math.floor(progress), 2);
+        const t = progress - leg;
+        yaw = THREE.MathUtils.lerp(stops[leg], stops[leg + 1], t*t*(3-2*t));
+        draw();
+        animation = progress < 3 ? requestAnimationFrame(sweep) : null;
+      }
+      animation = requestAnimationFrame(sweep);
+    },
     pet(){if(!model)return;stop();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now();function tick(t){if(disposed)return;const p=Math.min(1,(t-t0)/600);model.position.y=model.userData.floorOffset+Math.sin(p*Math.PI)*.045;draw();animation=p<1?requestAnimationFrame(tick):null;}animation=requestAnimationFrame(tick);},
     dispose() {
       if (disposed) return;
