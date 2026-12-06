@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 
-const sideLimit = THREE.MathUtils.degToRad(110);
+const sideLimit = THREE.MathUtils.degToRad(90);
 
 // Demand-rendered viewer: no animation loop while idle, capped mobile resolution.
 export async function mountBori(host) {
@@ -15,16 +15,16 @@ export async function mountBori(host) {
   renderer.setClearColor(0x000000,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.05;
+  renderer.toneMappingExposure=1.45;
   const canvas=renderer.domElement;
   canvas.setAttribute('aria-hidden','true');host.append(canvas);
   const scene=new THREE.Scene();
   const camera=new THREE.OrthographicCamera(-1.1,1.1,2.22,-.03,.1,20);
   camera.position.set(0,.07,6);camera.lookAt(0,0,0);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xb3a291,.9));
-  const key=new THREE.DirectionalLight(0xfff4e9,1.2);key.position.set(-3,5,5);scene.add(key);
-  const fill=new THREE.DirectionalLight(0xe4efff,.35);fill.position.set(3,2,2);scene.add(fill);
-  const rim=new THREE.DirectionalLight(0xffffff,.5);rim.position.set(1,4,-3);scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xf4f3f2,2.7));
+  const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-3,5,5);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xf5f9ff,1.45);fill.position.set(3,2,2);scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xffffff,.85);rim.position.set(1,4,-3);scene.add(rim);
   function draw(){frame=0;if(disposed||!model)return;model.rotation.y=yaw;renderer.render(scene,camera);host.dataset.angle=String(Math.round(((yaw*180/Math.PI)%360+360)%360));}
   function requestDraw(){if(!frame&&!disposed)frame=requestAnimationFrame(draw);}
   function fitModel() {
