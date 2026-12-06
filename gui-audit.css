@@ -390,3 +390,40 @@ body[data-screen=prepare] .goods-section { height:auto; min-width:0; align-self:
 @media(hover:none){.prepare-goods .goods-review-controls {opacity:1}}
 .prepare-guide img,.prepare-tiles img,.goods-review img {mix-blend-mode:multiply}
 .prepare-sections .prepare-guide {background-blend-mode:multiply}
+
+.record-hub,body[data-screen=record] #header {width:100%;max-width:358px;margin-inline:auto}
+.record-hub {display:grid;gap:16px;color:#55585e}
+.record-hub > section {position:relative;min-width:0;display:grid;align-content:start;gap:16px;padding:16px;border:1px solid #e1e8f0;border-radius:26px;background:#eef6ff}
+.record-hub h2,.record-hub h3,.record-hub p,.record-hub small {margin:0}
+.record-hub h2 {font:700 20px/30px var(--body);color:#55585e}
+@media(min-width:900px){.record-hub h2 {font:400 28px/30px var(--heading)}}
+.record-hub h3,.record-hub-date,.record-hub-row strong {font:700 16px/24px var(--body)}
+.record-hub p:not(.record-hub-date),.record-hub small {font:400 12px/18px var(--body)}
+.record-hub .record-intro {height:132px;overflow:hidden;display:block;padding:19px;border:1px solid #aed3fe;border-radius:28px;background:radial-gradient(ellipse 85px 70px at 75% 0%,#c9e1ff99,transparent),radial-gradient(ellipse 65px 56px at 97% 80%,#c9e1ff99,transparent),#eff6fe}
+.record-intro h3 {font:700 19px/28px var(--body);margin-top:4px}
+.record-intro p {margin-top:5px}
+.record-intro small {display:block;margin-top:16px;font-size:11px;line-height:16px;color:#92959a}
+.record-intro img {position:absolute;right:9px;top:16px;width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply}
+.record-hub-heading {display:flex;align-items:center;justify-content:space-between;min-height:30px}
+.record-hub-link {font:400 16px/24px var(--body);color:#557da9}
+.record-hub-control {width:30px;height:30px;border-radius:50%;background:#fff;color:#75808d;display:grid;place-items:center;padding:0;font:24px/1 var(--body)}
+.record-hub-chips {display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.record-hub-chip {flex:none;white-space:nowrap;border:none;background:white;color:#5b7897;font:400 12px/18px var(--body);height:34px;padding:8px 12px;border-radius:20px}
+.record-hub-chip[aria-pressed=true] {height:38px;border:1px solid #aed3fe;background:rgb(174 211 254 / 50%);color:#52a2ff;font:bold 13px/20px var(--body)}
+.record-hub-list {display:grid;gap:16px;min-height:56px}
+.record-hub-row {display:flex;min-width:0;align-items:center;gap:12px;text-decoration:none;color:#51545b}
+.record-hub-row > span:last-child {min-width:0}
+.record-hub-row strong,.record-hub-row small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.record-hub-row small {margin-top:8px;color:#92959c}
+.record-hub-thumb {width:56px;height:56px;flex:none;display:grid;place-items:center;background:#ddebfa;border-radius:14px;overflow:hidden}
+.record-hub-thumb img {width:100%;height:100%;object-fit:cover}
+.record-hub-row:last-child {padding-right:34px}
+.record-hub-row:nth-child(3) {mask-image:linear-gradient(black 15%,transparent 100%)}
+.record-hub .add-record {position:absolute;right:16px;bottom:16px;background:#aed3fe;color:#586472}
+.record-hub .record-hub-memory {background:#f7f3ed;border-color:#eae5de}
+.record-hub-memory p,.record-hub-progress p {margin-top:-8px}
+.record-hub-progress {display:grid;grid-template-columns:minmax(62px,92px) 1fr;align-items:center;gap:16px;min-height:68px}
+.record-hub-progress p {margin-top:8px}
+.record-hub-gauge {position:relative;color:#557da9;text-align:center}
+.record-hub-gauge svg {width:100%;display:block}
+.record-hub-gauge strong {position:absolute;inset:35% 0 auto;font:700 16px/24px var(--body)}
