@@ -388,3 +388,5 @@ body[data-screen=prepare] .goods-section { height:auto; min-width:0; align-self:
 .prepare-goods .goods-review-controls {opacity:0}
 .prepare-goods .goods-reviews:hover .goods-review-controls,.prepare-goods .goods-reviews:focus-within .goods-review-controls {opacity:1}
 @media(hover:none){.prepare-goods .goods-review-controls {opacity:1}}
+.prepare-guide img,.prepare-tiles img,.goods-review img {mix-blend-mode:multiply}
+.prepare-sections .prepare-guide {background-blend-mode:multiply}
