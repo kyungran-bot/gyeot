@@ -556,3 +556,34 @@ body.detail[data-screen=hospital] #header {padding-block:0 11px;gap:16px}
 body.detail[data-screen=hospital] #header .page-title {font-size:20px;line-height:30px}
 body.detail[data-screen=room] #header {gap:16px;padding-top:8px}
 .supplies-page .supply-step:first-child {margin-top:7px}
+
+/* Figma scenario 01 dialog artwork and type colors. */
+.facility-intro-dialog .intro-card {position:relative}
+.facility-intro-dialog .intro-art {position:absolute;right:14px;top:5px;width:61px;height:61px;object-fit:contain;transform:rotate(6.44deg);pointer-events:none}
+.facility-intro-dialog .lavender .intro-art {width:63px;height:63px;top:13px;right:22px;transform:rotate(-8.22deg)}
+.facility-intro-dialog .intro-card li {position:relative}
+#dialog.hospital-record-dialog {width:min(320px,calc(100% - 32px));padding:27px 24px 24px;border-radius:24px}
+.hospital-record-dialog>.close {display:none}
+.hospital-popup {text-align:center;color:#51545b}
+.hospital-popup h2 {font:700 20px/30px var(--body);margin:0 0 16px}
+.hospital-popup p,.saved-timeline {display:block;font:400 16px/24px var(--body);color:#92959c;margin:0 0 16px}
+.hospital-popup .button-row {display:flex;gap:8px;margin:0}
+.hospital-popup .button-row>* {flex:1;height:46px;min-height:46px;padding:0 5px;font:700 16px/46px var(--body);color:#45414e}
+.hospital-saved-art {display:block;width:106px;height:106px;margin:0 auto 41px;transform:rotate(8.36deg)}
+.favorite-check img {width:96px;height:96px;max-width:none;transform:rotate(8.36deg)}
+.favorite-check {display:flex;align-items:center;justify-content:center;margin:12px auto}
+.favorite-success h2,.favorite-success p,.favorite-link {color:#586472}
+.favorite-link {line-height:40px;margin-bottom:12px}
+.farewell-article .pick-label {color:#7399bf}
+.farewell-article .editorial-cta .btn {color:#5e5a68}
+body[data-screen=guide] #header .page-title,.guide-page,.guide-page :is(.lead,.subtitle,.source) {color:#586472}
+.guide-page>.btn {color:#45414e}
+.guide-page>.text-btn {color:#7e99b3}
+
+/* Paint the full tile, independently of the lettering and newspaper image. */
+.gnb-view .today-tile.dots {background:linear-gradient(135deg,#aed3fe,#eaf4ff);border:1px solid #aed3fe}
+.gnb-view .today-tile.dots::before {inset:0;background:radial-gradient(circle,#88a5c455 1px,transparent 1.5px) 0 0/8px 8px;mask-image:radial-gradient(ellipse at 20% 35%,black,transparent 82%)}
+body[data-screen=home] .app-shell {background:radial-gradient(ellipse 85% 32% at 34% 11%,#dcecffb0,transparent),linear-gradient(#eef6ff,white 50%);background-size:150% 108%,100% 100%;animation:home-sky 18s ease-in-out infinite alternate}
+@keyframes home-sky {from{background-position:5% 0%,center}to{background-position:95% 22%,center}}
+@media(prefers-reduced-motion:reduce){body[data-screen=home] .app-shell {animation:none}}
+.hospital-record-dialog::backdrop {background:rgb(38 52 71/.2);backdrop-filter:none}
