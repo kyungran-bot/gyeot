@@ -54,13 +54,13 @@ function room(){return `<section class="room panel" aria-label="보리의 방"><
 function home(){header('Hi,Bori',{root:true});return `<div class="home-layout">${room()}<div class="home-side"><h2 class="section-space">Quick Record</h2><div class="quick">${action('quick-sound',icon('sound')+'소리','')}${action('quick-memo',icon('memo')+'메모','')}<a href="#/hospital" class="quick-link">${icon('hospital')}<span>병원</span></a>${action('quick-photo',icon('camera')+'사진','')}</div><section class="panel today-panel"><h2>Today’s Card</h2><div class="today-grid">${action('memory',`${img('memory.jpeg','보리와 함께한 지난 순간')}<span>1년 전<br>오늘</span>${icon('play')}`,'today-tile memory')}<a href="#/article/farewell" class="today-tile dots"><span>오늘의<br>카드뉴스</span><span class="home-news-art">${img('home-news-3d.png','카드뉴스')}</span></a></div></section><a href="#/news" class="text-btn">모든 카드뉴스 보기 ${icon('chevron')}</a></div></div>`}
 function goodsReviewCarousel(){
  const reviews=[
-  ['pendant','빗에 남은 털을 조금 담았어요. 산책하던 길에 같이 나가요.'],
-  ['frame','책상에 앉으면 제일 먼저 눈을 맞추던 사진이 보여요.'],
-  ['paw','말랑하던 발바닥 모양을 손끝으로 다시 따라가 봐요.']
+  ['pendant','j***y님 - 1208','빗에 남은 털을 조금 담았어요. 산책하던 길에 같이 나가요.'],
+  ['frame','m***n님 - 1203','책상에 앉으면 제일 먼저 눈을 맞추던 사진이 보여요.'],
+  ['paw','s***a님 - 1127','말랑하던 발바닥 모양을 손끝으로 다시 따라가 봐요.']
  ];
- const cards=reviews.map(([id,body])=>{
+ const cards=reviews.map(([id,buyerDate,body])=>{
   const product=D.products.find(item=>item.id===id);
-  return link('goods/'+id,img('prepare-'+id+'.png','')+'<div><strong>'+product.name+'</strong>'+(id==='pendant'?'<small class="review-purchase">[j***y님/1208 구매]</small>':'')+'<p>'+body+'</p></div>','goods-review');
+  return link('goods/'+id,img('prepare-'+id+'.png','')+'<div><strong>'+product.name+'</strong><small class="review-purchase">['+buyerDate+']</small><p>'+body+'</p></div>','goods-review');
  }).join('');
  return `<section class="goods-reviews" aria-label="구매 후기"><div class="goods-reviews-bar"><h3>구매 후기</h3><div class="goods-review-controls"><button type="button" data-prev aria-label="이전 후기">‹</button><button type="button" data-play aria-label="자동 넘김 일시정지">Ⅱ</button><button type="button" data-next aria-label="다음 후기">›</button></div></div><div class="goods-review-track">${cards}</div></section>`;
 }
