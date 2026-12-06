@@ -87,3 +87,5 @@ body[data-screen] #header:has(.page-title)>.icon-btn svg{display:block;vertical-
 
 .bori-stage > .heart { top: 36%; left: 58%; z-index: 2; }
 .bori-stage:has(.bori-model[data-model="bori-white-kitten.glb"]) > .heart { top: 53%; }
+
+.room .home-mouse-toy { width: 52px; height: auto; right: auto; left: calc(50% + 52px); pointer-events: none; }
