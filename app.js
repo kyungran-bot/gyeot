@@ -91,7 +91,7 @@ const handlers={
  'room-tools-toggle':e=>{const open=e.getAttribute('aria-expanded')!=='true';e.setAttribute('aria-expanded',String(open));e.setAttribute('aria-label',open?'수정과 굿즈 접기':'수정과 굿즈 펼치기');const menu=$('#room-tools');menu.classList.toggle('collapsed',!open);menu.inert=!open;menu.setAttribute('aria-hidden',String(!open));},
  'room-pet':()=>{state.energy=Math.min(100,state.energy+1);write('energy',state.energy);$('#room-energy-number').textContent=state.energy;$('.room-energy svg').outerHTML=roomEnergyRing();showPetHeart($('.bori-stage'));if($('.bori-model')?.dataset.mode==='3d')room3D?.pet();else showHappyBori()},
  'room-sway':()=>{if($('.bori-model')?.dataset.mode==='3d'){room3D?.turn();toast('보리를 좌우로 드래그해서 돌려보세요.')}else toast('3D 모델을 불러오는 중이에요. 잠시 후 다시 눌러주세요.')},
- 'room-toy':e=>{const on=e.getAttribute('aria-pressed')!=='true';e.setAttribute('aria-pressed',String(on));$('#room-toy-slot').innerHTML=on?`<span class="room-toy" aria-label="애착 물건">${icon('toy')}</span>`:''},
+ 'room-toy':e=>{const on=e.getAttribute('aria-pressed')!=='true';e.setAttribute('aria-pressed',String(on));$('#room-toy-slot').innerHTML=on?img('bori-mouse-toy.png','보리의 회색 생쥐 장난감','room-toy'):''},
  'record-filter':e=>{state.recordFilter=e.dataset.value;const y=scrollY;render();scrollTo(0,y)},
  'record-add':()=>modal(`<h2>어떤 순간을 남길까요?</h2><div class="menu-list">${action('quick-photo','사진','')}${action('quick-sound','소리','')}${action('quick-memo','메모','')}${link('hospital','병원 기록','')}</div>`),
  albums:()=>{const photos=state.records.flatMap(r=>r.photos||[]);modal(`<h2>사진 앨범</h2>${photos.length?`<div class="photo-list">${photos.map(src=>`<img src="${src}" alt="저장한 사진">`).join('')}</div>`:'<p>아직 모아둔 사진이 없어요.</p>'}${action('quick-photo','사진 추가하기')}`)},
