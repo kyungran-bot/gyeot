@@ -27,7 +27,7 @@ body[data-screen="scenario-02"] .app-shell::before,body[data-screen="scenario-02
 .s-hotspot {position:absolute;border:0;margin:0;background:transparent;color:inherit;border-radius:10px;padding:0;z-index:2}
 .s-photo-badge {position:absolute;right:5px;top:5px;background:#76b1f8;color:#172f47;padding:2px 6px;border-radius:100px;font:600 12px/16px system-ui}
 .s-stage [data-layer="Gallery"] {overflow:auto!important;pointer-events:auto;height:330px!important;scrollbar-width:thin}
-.s-upload {position:absolute;right:25px;top:208px;font:500 12px/20px inherit;color:#385f88;background:white;border:1px solid #c4dcf8;border-radius:12px;padding:2px 9px;}
+.s-upload {position:absolute;right:25px;top:208px;font:500 12px/20px "Apple SD Gothic Neo",sans-serif;color:#385f88;background:white;border:1px solid #c4dcf8;border-radius:12px;padding:2px 9px;}
 .s-slotpic {position:absolute;inset:2px;border-radius:inherit;overflow:hidden;}
 .s-slotpic img {width:100%;height:100%;object-fit:cover;}
 .s-stage .s-sheet-mask {position:absolute;inset:0;background:#20232d55;display:flex;justify-content:center;align-items:flex-end;pointer-events:auto;z-index:10}
@@ -40,3 +40,25 @@ body[data-screen="scenario-02"] .app-shell::before,body[data-screen="scenario-02
 @media(prefers-reduced-motion:reduce){.s-heart{animation:none}}
 
 body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
+
+@font-face {font-family:"Scene Noto";src:url(type/noto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face {font-family:"Scene Poppins";src:url(type/poppins-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face {font-family:"Scene Poppins";src:url(type/poppins-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+.s-stage .s-named {max-width:100%;overflow:hidden}
+.s-stage .s-named>span {overflow:hidden;text-overflow:ellipsis;max-height:100%}
+.s-stage .s-species-selected {border:2px solid #aed3fe;border-radius:50%;background:rgba(174,211,254,.18)}
+.s-stage [data-layer="Gallery"] {height:427px!important;overscroll-behavior-y:contain}
+.s-stage [data-layer="Gallery"]::after {content:"";position:absolute;top:100%;height:65px;width:1px}
+.s-stage [data-layer="Photo"],.s-added {overflow:hidden;border-radius:12px}
+.s-stage .s-slotpic {inset:3px;border-radius:10px}
+.s-stage .s-slotpic img {display:block;width:100%;height:100%;object-fit:contain}
+.s-stage .s-photo-badge {min-width:20px;height:20px;padding:0;border-radius:50%;background:#aed3fe;color:#45414e;text-align:center;font:600 12px/20px "Apple SD Gothic Neo",sans-serif}
+.s-stage [data-layer$="귀 미리보기"]>[data-artwork] {width:100%!important;height:100%!important;transform:none!important;background-size:contain!important}
+.s-stage .s-adjust {left:22px;top:568px;width:346px;height:38px;opacity:0;touch-action:pan-y}
+.s-frame:has(.s-adjust:focus-visible) [data-layer="변화량 손잡이"] {outline:2px solid #417cba;outline-offset:2px}
+.s-frame[role=dialog]:focus {outline:0}
+.s-search {padding-left:43px;background:transparent}
+.s-search::placeholder {color:transparent}
+.s-stage [data-layer="이름 또는 연락처 검색"]:has(input:not(:placeholder-shown)) .s-text {visibility:hidden}
+
+.s-stage [data-id="42857"] {white-space:pre}
