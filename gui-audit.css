@@ -113,7 +113,7 @@ body[data-screen=article] .app-shell{background:linear-gradient(#eaf5ff 0 59px,#
  body[data-screen=hospital] #header .page-title{font-size:24px;line-height:25px;transform:none!important}
  body[data-screen=hospital] #header .icon-btn{height:32px;margin-top:0}
  body[data-screen=hospital] #header>.icon-btn:first-child{margin-top:0}
- body[data-screen=goods] #header{height:51px}.product-stage{min-height:314px;height:314px;margin-inline:-8px;padding:14px 10px 10px}.product-stage .product-art{height:250px}.product-stage .turn-controls{height:30px;font-size:12px}.product-stage .icon-btn{height:30px;min-width:30px}.product-stage .wear-preview{height:240px}
+ body[data-screen=goods] #header{height:51px}.product-stage{min-height:314px;height:314px;margin-inline:-8px;padding:14px 10px 10px}.product-stage .product-art{height:250px}.product-stage .turn-controls{height:30px;font-size:12px}.product-stage .icon-btn{height:30px;min-width:30px}
  body[data-screen=goods] .lead{font-size:24px;line-height:34px;margin:9px 0 11px}.product-stage+h3{font-size:16px;line-height:22px;margin:14px 0 12px}.product-carousel{padding:0 28px 0 0;height:102px;margin-right:-24px;gap:10px}.product-card{flex-basis:104px;border-radius:16px;font-size:12px;line-height:18px;padding:8px 6px}.product-card img{width:64px;height:64px;margin-bottom:4px}.product-title{font-size:20px;line-height:28px;margin:18px 0 4px}.product-info>.muted{font-size:12px;line-height:17px}.price-row{gap:8px;margin:13px 0 12px;line-height:28px}.price-row strong,.discount{font-size:20px}.price-row del{font-size:16px}.product-description{font-size:16px;line-height:24px;margin:0 0 16px}.product-info>.panel{padding:0;background:none;border-radius:0;margin:0 0 16px;font-size:12px}.product-info>.sticky-action{position:static;padding:0;margin-top:16px;background:none}.product-info>.sticky-action .btn{height:56px;font-size:16px;color:white}
 }
 @container app-frame (min-width:900px){
@@ -147,7 +147,7 @@ body[data-screen=facility]{background:#eef6ff}body[data-screen=facility] .app-sh
 @container app-frame (max-width:899px){
  body[data-screen=facility].detail .app-shell{padding-inline:20px}
  .home-side>h2{position:relative;top:-6px}
- .product-stage .wear-preview{width:182px!important;height:255px;margin-top:12px}.product-stage .wear-preview .necklace-chain{top:30%}.product-stage .wear-preview .wear-pendant{top:44%}.product-stage .turn-controls{position:absolute;bottom:8px;left:0;right:0;justify-content:center;color:#8c9eb4}.product-stage .turn-controls .icon-btn{width:24px;min-width:24px;opacity:.7}.product-info>.sticky-action{margin-top:20px}.product-info>.sticky-action .btn{color:#465d73}.product-title{font-weight:700}.product-carousel .product-card{font-weight:600}.product-card.active{color:#7196bb}
+ .product-stage .wear-preview{width:174px;height:auto;margin-top:16px}.product-stage .turn-controls{position:absolute;bottom:8px;left:0;right:0;justify-content:center;color:#8c9eb4}.product-stage .turn-controls .icon-btn{width:24px;min-width:24px;opacity:.7}.product-info>.sticky-action{margin-top:20px}.product-info>.sticky-action .btn{color:#465d73}.product-title{font-weight:700}.product-carousel .product-card{font-weight:600}.product-card.active{color:#7196bb}
  .together-layout .walk-panel{margin-bottom:12px}.together-layout .special-panel{height:229px;margin-bottom:12px}.special-panel .hub-heading h2{position:relative;top:-6px}.walk-panel .hub-heading h2{position:relative;top:-5px}.letters-panel h2{position:relative;top:-5px}.together-layout .letters-panel{padding-inline:16px!important}.birthday-ring{width:160px;height:160px;margin-left:2px}.letter-date{width:84px;padding-right:20px}.letter-date .icon{background:#aed3fe;border-radius:50%;color:#607e9e;width:24px;height:24px;right:8px;top:10px}
 }
 @container app-frame (min-width:900px){.map-page{margin-inline:0;max-width:760px;margin:auto}.map-page .map-view{border-radius:24px}.facility-page{max-width:650px}.venue-gallery .facility-gallery button{flex-basis:60%}.venue-gallery .facility-gallery img{height:260px}.facility-tabs{margin-top:24px}.facility-section .info-table{grid-template-columns:1fr 1fr}.supplies-page{max-width:500px}}
@@ -156,9 +156,6 @@ body[data-screen=facility]{background:#eef6ff}body[data-screen=facility] .app-sh
  body[data-screen=prepare] .panel h2{margin-left:0}
  body[data-screen=prepare] .goods-section{height:370px;padding:2px 15px 23px}
  .goods-preview{height:288px;padding:0;display:block;overflow:hidden}
- .goods-preview .wear-preview{position:absolute;left:calc(50% - 63px);top:13px;width:126px!important;height:180px;margin:0}
- .goods-preview .wear-preview .necklace-chain{width:62px;height:25px;left:32px;top:67px}
- .goods-preview .wear-preview .wear-pendant{width:24px;height:30px;left:52px;top:81px}
  .goods-preview-caption{position:absolute;left:24px;right:12px;top:211px}.goods-preview-caption strong{display:block;font-size:15px;line-height:21px}.goods-preview-caption small{display:block;font-size:11px;line-height:15px;margin-top:4px}.goods-preview-link{position:absolute;right:24px;bottom:11px;font-size:12px;line-height:17px;color:#7f9fc0}
  .birthday-ring strong{top:63px}.birthday-ring span{top:32px;font-size:12px;line-height:18px}.anniversary-photo .anniversary-share{position:absolute;right:14px;bottom:14px;width:23px;height:23px;border-radius:50%;background:#ffffff20;object-fit:contain}
  .walk-map{mask-image:linear-gradient(#000 85%,transparent)}
@@ -448,7 +445,7 @@ body.gnb-view .app-shell {
  position:relative;transform:none;width:100%;max-width:390px;margin:0 auto;
  padding:59px 16px 120px;background:linear-gradient(#eef6ff,white 480px);
 }
-.gnb-view .app-shell::before {content:"";position:absolute;inset:0 0 auto;height:59px;background:url("assets/gnb-status.png") center top/contain no-repeat;pointer-events:none}
+.gnb-view .app-shell::before {content:"";position:absolute;inset:0 0 auto;height:59px;background:url("scenario-02/art/status.svg") center top/contain no-repeat;pointer-events:none}
 body.gnb-view #header {position:relative;height:83px;display:flex;align-items:flex-start;gap:20px;padding:0 8px}
 body.gnb-view[data-screen=home] #header {height:85px;gap:22px}
 body.gnb-view[data-screen=record] #header {height:86px}
@@ -542,7 +539,7 @@ html {container:app-frame / inline-size;background:white}
 html:has(body.detail) {width:min(100%,390px);margin-inline:auto}
 body.detail {min-height:100svh}
 body.detail .app-shell {position:relative;width:100%;max-width:390px;margin-inline:auto;transform:none}
-body.detail .app-shell::before {content:"";position:absolute;inset:0 0 auto;height:59px;background:url("assets/gnb-status.png") center top/contain no-repeat;pointer-events:none}
+body.detail .app-shell::before {content:"";position:absolute;inset:0 0 auto;height:59px;background:url("scenario-02/art/status.svg") center top/contain no-repeat;pointer-events:none}
 body.detail #navigation {max-width:360px}
 :where(body.detail,body.gnb-view) #dialog:not(.favorite-dialog):not(.facility-intro-dialog) {max-width:min(358px,calc(100% - 32px))}
 body.detail[data-screen=record-detail] .app-shell {padding-inline:16px}
