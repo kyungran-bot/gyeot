@@ -1,0 +1,42 @@
+body[data-screen="scenario-02"] { margin:0; padding:0; background:#fff; }
+body[data-screen="scenario-02"] :is(#navigation,#header,.site-foot) {display:none!important}
+body[data-screen="scenario-02"] .app-shell, body[data-screen="scenario-02"] #main {
+  display:block;position:relative;box-sizing:border-box;width:100%;max-width:none;min-width:0;min-height:100svh;padding:0;margin:0 auto;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;animation:none;
+}
+body[data-screen="scenario-02"] .app-shell::before,body[data-screen="scenario-02"] .app-shell::after {display:none}
+.s-stage {width:min(100%,390px);position:relative;margin:auto;background:white;min-height:100svh;overflow:hidden;}
+@media(min-width:768px) {
+  body[data-screen="scenario-02"] {background:#eef5fb}
+  .s-stage {width:390px;box-shadow:0 0 0 1px #e0e9f2,0 12px 48px #3b51640b}
+}
+.s-stage .s-frame,.s-stage .s-layer,.s-stage .s-text span {box-sizing:border-box;padding:0;margin:0;border:0;letter-spacing:inherit}
+.s-stage .s-frame {position:relative;transform-origin:0 0;isolation:isolate;color:#45414e;font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:14px;line-height:normal;font-weight:400;letter-spacing:0;text-align:left;user-select:none;pointer-events:none}
+.s-stage .s-layer {position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;}
+.s-stage .s-text {display:flex;flex-direction:column;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word}
+.s-stage .s-text>span {width:100%;font:inherit;color:inherit;line-height:inherit;}
+.s-crop {position:absolute;inset:0;overflow:hidden;border-radius:inherit;}
+.s-crop img,.s-vector {display:block;max-width:none;max-height:none;position:absolute;top:0;left:0;}
+.s-vector {width:100%;height:100%;}
+.s-stage [role="button"],.s-stage input,.s-stage button,.s-stage form,.s-stage [role="slider"] {pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.s-stage [role="button"]:focus-visible,.s-stage input:focus-visible,.s-stage button:focus-visible {outline:3px solid #417cba;outline-offset:2px}
+.s-stage [aria-pressed="true"].s-option {outline:2px solid #79b5fa;outline-offset:-2px;border-radius:14px;}
+.s-stage [hidden] {display:none!important}
+.s-name {position:absolute;inset:21px 0 0;display:flex;align-items:center;border:1px solid #cdd2da;border-radius:8px;background:#fff;overflow:hidden}
+.s-name input,.s-search {border:0;background:transparent;padding:0 12px;width:100%;height:100%;font:inherit;color:inherit;min-width:0;cursor:text}
+.s-name button {height:100%;min-width:40px;color:#34516a;font-size:20px;background:#e6f2ff;border:0;}
+.s-hotspot {position:absolute;border:0;margin:0;background:transparent;color:inherit;border-radius:10px;padding:0;z-index:2}
+.s-photo-badge {position:absolute;right:5px;top:5px;background:#76b1f8;color:#172f47;padding:2px 6px;border-radius:100px;font:600 12px/16px system-ui}
+.s-stage [data-layer="Gallery"] {overflow:auto!important;pointer-events:auto;height:330px!important;scrollbar-width:thin}
+.s-upload {position:absolute;right:25px;top:208px;font:500 12px/20px inherit;color:#385f88;background:white;border:1px solid #c4dcf8;border-radius:12px;padding:2px 9px;}
+.s-slotpic {position:absolute;inset:2px;border-radius:inherit;overflow:hidden;}
+.s-slotpic img {width:100%;height:100%;object-fit:cover;}
+.s-stage .s-sheet-mask {position:absolute;inset:0;background:#20232d55;display:flex;justify-content:center;align-items:flex-end;pointer-events:auto;z-index:10}
+.s-sheet-mask.s-confirm {align-items:center}
+.s-stage .s-sheet-mask>.s-frame {box-shadow:0 -4px 25px #152a4114}
+.s-adjust {position:absolute;left:30px;top:563px;width:330px;height:42px;margin:0;background:transparent;accent-color:#84baff;}
+.s-search {position:absolute;inset:0;background:#f5f7fa;border-radius:12px;}
+.s-heart {position:absolute;top:36%;left:50%;font-size:38px;color:#91c8ff;animation:s-float 900ms ease-out both;pointer-events:none}
+@keyframes s-float {to{transform:translateY(-55px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.s-heart{animation:none}}
+
+body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
