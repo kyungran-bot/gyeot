@@ -146,7 +146,7 @@ window.petScenario = (() => {
   }
   async function fragment(id){
     if(!cache.has(id)){
-      const job=fetch('scenario-02/'+id+'.html?v=folded-preview-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
+      const job=fetch('scenario-02/'+id+'.html?v=right-ear-room-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
       cache.set(id,job);
     }
     return cache.get(id);
@@ -371,7 +371,7 @@ window.petScenario = (() => {
       if(tail){
         const choice=previews[index];
         pet.style.backgroundImage=draft.visitedPhotoStudio
-          ? 'url(scenario-02/art/'+choice.dataset.artwork+'-refined.webp)'
+          ? 'url(scenario-02/art/'+choice.dataset.artwork+'-refined.webp?v=right-ear)'
           : choice.style.backgroundImage;
       }
       else{
@@ -444,12 +444,18 @@ window.petScenario = (() => {
   }
   function setupRoom(){
     const stage=layer('두부의 3D 방 · 미리보기'),petAction=layer('Frame 33743');
-    const arc=layer('에너지 88% · sky'),dot=layer('에너지 끝점');
-    arc.innerHTML='<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="none" stroke="white" stroke-width="3" pathLength="100" transform="rotate(-90 48 48)"/></svg>';
+    const arc=layer('에너지 88% · sky');
+    arc.innerHTML='<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">'+
+      '<circle cx="48" cy="48" r="46" fill="none" stroke="#c2bfc9" stroke-width="2"/>'+
+      '<circle class="energy-progress" cx="48" cy="48" r="46" fill="none" stroke="white" stroke-width="3" pathLength="100" transform="rotate(-90 48 48)"/>'+
+      '<circle class="energy-tip" r="3.25" fill="#aed3fe" stroke="white" stroke-width="1.5"/></svg>';
+    const progress=arc.querySelector('.energy-progress'),tip=arc.querySelector('.energy-tip');
     function energyRing(){
       const fraction=Math.max(0,Math.min(1,draft.energy/100));
-      arc.firstElementChild.firstElementChild.setAttribute('stroke-dasharray',(fraction*100)+' 100');
-      if(dot){const angle=2*Math.PI*fraction;dot.style.transform='translate('+(50+46*Math.sin(angle))+'px,'+(49-46*Math.cos(angle))+'px)'}
+      progress.setAttribute('stroke-dasharray',(fraction*100)+' 100');
+      const angle=2*Math.PI*fraction;
+      tip.setAttribute('cx',48+46*Math.sin(angle));
+      tip.setAttribute('cy',48-46*Math.cos(angle));
     }
     energyRing();
     function pet(){
