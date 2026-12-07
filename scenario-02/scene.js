@@ -175,6 +175,12 @@ window.petScenario = (() => {
       if(extra){const shade=document.createElement('div');shade.className='s-sheet-mask'+(current==='saved'?' s-confirm':'');shade.innerHTML=extra;
         Array.from(frame.children).forEach(n=>n.inert=true);frame.append(shade);shade.firstElementChild.setAttribute('role','dialog');shade.firstElementChild.setAttribute('aria-modal','true');
         shade.firstElementChild.style.pointerEvents='auto';shade.onclick=e=>{if(e.target===shade)back()};overlay=shade.firstElementChild;}
+      const shareSheet=layer('초대장 공유 바텀시트');
+      if(shareSheet && !previousStage?.querySelector('[data-layer="초대장 공유 바텀시트"]')){
+        shareSheet.classList.add('s-sheet-enter');
+        layer('배경 딤 · 탭하여 닫기').classList.add('s-dim-enter');
+      }
+      if(overlay && current!=='saved') overlay.classList.add('s-sheet-enter');
       const rescale=()=>{frame.style.zoom=String(stage.clientWidth/390)};
       rescale();observer=new ResizeObserver(rescale);observer.observe(stage);
       stage.addEventListener('click',handleClick);
@@ -418,7 +424,7 @@ window.petScenario = (() => {
       pick(byId('43862'),'사진 바꾸기',()=>navigate('reference'));pick(layer('원본 비교 누르기'),'사진 추가하기',changePhoto);
       const photo=layer('붙인 귀 사진');
       if(referenceUrl||part==='귀'){
-        const image=new Image();image.src=referenceUrl||'scenario-02/art/pomeranian-ear-photo.webp';image.alt=part+' 참고 사진';
+        const image=new Image();image.src=referenceUrl||'scenario-02/art/folded-pomeranian-ear.jpeg';image.alt=referenceUrl?part+' 참고 사진':'귀 끝이 앞으로 접힌 포메라니안';
         photo.classList.add('s-attached-photo');photo.replaceChildren(image);
       }return
     }

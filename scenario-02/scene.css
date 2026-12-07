@@ -76,7 +76,7 @@ body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
 .s-stage [data-layer="Share / 받는 사람"][aria-pressed="true"] > :first-child {box-shadow:inset 0 0 0 2px #aed3fe,inset 0 0 0 4px white}
 
 .s-stage [data-layer="귀 포커스"] {box-shadow:none!important;background:transparent url(art/ear-focus.svg) center/contain no-repeat}
-.s-ear-sample > [data-layer="Frame"] {width:88px!important;height:67px!important;transform:translate(8px,6px)!important;border-radius:13px;background:url(art/pomeranian-ear-photo.webp) center/contain no-repeat}
+.s-ear-sample > [data-layer="Frame"] {width:88px!important;height:67px!important;transform:translate(8px,6px)!important;border-radius:13px;background:url(art/folded-pomeranian-ear.jpeg) center/contain no-repeat}
 .s-ear-sample > [data-layer="Frame"] > * {display:none}
 .s-attached-photo {overflow:hidden}
 .s-attached-photo img {display:block;width:100%;height:100%;object-fit:contain}
@@ -114,3 +114,12 @@ body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
 .s-stage:not([data-route="studio"]) [data-layer="3D 보리 무대"] > [data-artwork][data-layer$="보리 캐릭터"] {max-height:100%;transform:translate(34px,0)!important}
 .s-stage [data-layer="단순한 3D 방 · 창문 방석 공"] {inset:0;width:100%!important;height:100%!important;transform:none!important}
 .s-stage [data-layer="단순한 3D 방 · 창문 방석 공"] img {width:100%!important;height:100%!important;transform:none!important;object-fit:contain;object-position:center bottom}
+
+@media (prefers-reduced-motion:no-preference) {
+  .s-stage .s-sheet-enter {animation:s-sheet-rise 360ms cubic-bezier(.22,1,.36,1) both}
+  .s-stage .s-dim-enter {animation:s-dim-in 240ms ease-out both}
+  .s-stage .s-sheet-mask:has(> .s-sheet-enter) {animation:s-mask-in 240ms ease-out both}
+  @keyframes s-sheet-rise {from {translate:0 100%} to {translate:0 0}}
+  @keyframes s-dim-in {from {opacity:0} to {opacity:1}}
+  @keyframes s-mask-in {from {background-color:transparent} to {background-color:#20232d55}}
+}
