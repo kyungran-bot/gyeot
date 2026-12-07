@@ -203,7 +203,7 @@ window.petScenario = (() => {
       }
       return;
     }
-    installBack();
+    if(current !== 'name') installBack();
     if(['importing','progress'].includes(current)){
       frame.removeAttribute('role');frame.removeAttribute('tabindex');frame.removeAttribute('data-target');
       if(current==='importing'&&draft.provider)frame.querySelectorAll('.s-text>span').forEach(s=>s.textContent=s.textContent.replace('네이버',draft.provider));
@@ -212,7 +212,7 @@ window.petScenario = (() => {
     if(current==='name'){
       const field=layer('Teks Field');field.removeAttribute('role');field.removeAttribute('tabindex');field.removeAttribute('data-target');
       layer('Frame 2010',field).hidden=true;
-      const form=document.createElement('form');form.className='s-name';form.innerHTML='<input aria-label="반려동물 이름" placeholder="이름을 입력해주세요." required><button aria-label="다음" type="submit">→</button>';
+      const form=document.createElement('form');form.className='s-name';form.innerHTML='<input aria-label="반려동물 이름" placeholder="이름을 입력해주세요." enterkeyhint="next" required><button aria-label="다음" type="submit"></button>';
       form.elements[0].value=draft.name;form.onsubmit=e=>{e.preventDefault();const name=form.elements[0].value.trim();if(!name){form.elements[0].focus();return}draft.name=name;persist();navigate('gender')};field.append(form);return
     }
     if(current==='gender'){
