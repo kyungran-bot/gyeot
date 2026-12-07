@@ -146,7 +146,7 @@ window.petScenario = (() => {
   }
   async function fragment(id){
     if(!cache.has(id)){
-      const job=fetch('scenario-02/'+id+'.html?v=right-ear-room-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
+      const job=fetch('scenario-02/'+id+'.html?v=cloud-progress-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
       cache.set(id,job);
     }
     return cache.get(id);
@@ -192,13 +192,27 @@ window.petScenario = (() => {
     if(save && ['compare','compare-after'].includes(current)){navigate('saved');return}
     const next=slugs[el.dataset.target];if(next)navigate(next);
   }
+  function startImportProgress(){
+    const label=byId('33749');
+    const track=byId('33750');
+    const fill=byId('33751');
+    let percent=0;
+    function advance(){
+      percent++;
+      setText(label,'사진을 '+percent+'% 가져왔어요\n'+(percent===100?'불러오기가 완료됐어요':'조금만 더 기다려주세요'));
+      track.setAttribute('aria-valuenow',String(percent));
+      fill.style.width=percent+'%';
+      timer=percent===100 ? setTimeout(()=>navigate('imported'),450) : setTimeout(advance,35);
+    }
+    timer=setTimeout(advance,150);
+  }
   function setup(){
     const root=overlay||frame;
     applyName(frame);
     if(current==='start'){
       if(!history.state.splashSeen){
         history.replaceState({...history.state,splashSeen:true},'');
-        timer=setTimeout(()=>navigate('name'),1400);
+        timer=setTimeout(()=>navigate('name'),3400);
       }
       return;
     }
@@ -206,7 +220,9 @@ window.petScenario = (() => {
     if(['importing','progress'].includes(current)){
       frame.removeAttribute('role');frame.removeAttribute('tabindex');frame.removeAttribute('data-target');
       if(current==='importing'&&draft.provider)frame.querySelectorAll('.s-text>span').forEach(s=>s.textContent=s.textContent.replace('네이버',draft.provider));
-      timer=setTimeout(()=>navigate(current==='importing'?'progress':'imported'),1700);return
+      if(current==='progress') startImportProgress();
+      else timer=setTimeout(()=>navigate('progress'),1700);
+      return
     }
     if(current==='name'){
       const field=layer('Teks Field');field.removeAttribute('role');field.removeAttribute('tabindex');field.removeAttribute('data-target');
