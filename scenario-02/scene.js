@@ -146,7 +146,7 @@ window.petScenario = (() => {
   }
   async function fragment(id){
     if(!cache.has(id)){
-      const job=fetch('scenario-02/'+id+'.html?v=cloud-progress-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
+      const job=fetch('scenario-02/'+id+'.html?v=art-fit-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
       cache.set(id,job);
     }
     return cache.get(id);
@@ -461,7 +461,7 @@ window.petScenario = (() => {
   function setupRoom(){
     const stage=layer('두부의 3D 방 · 미리보기'),petAction=layer('Frame 33743');
     const arc=layer('에너지 88% · sky');
-    arc.innerHTML='<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">'+
+    arc.innerHTML='<svg width="96" height="96" viewBox="-3 -3 102 102" aria-hidden="true">'+
       '<circle cx="48" cy="48" r="46" fill="none" stroke="#c2bfc9" stroke-width="2"/>'+
       '<circle class="energy-progress" cx="48" cy="48" r="46" fill="none" stroke="white" stroke-width="3" pathLength="100" transform="rotate(-90 48 48)"/>'+
       '<circle class="energy-tip" r="3.25" fill="#aed3fe" stroke="white" stroke-width="1.5"/></svg>';
