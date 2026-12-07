@@ -553,7 +553,8 @@ body.detail[data-screen=article] #header {padding-bottom:18px;gap:11px}
 body.detail[data-screen=goods] #header {padding-bottom:6px}
 body.detail:is([data-screen=favorites],[data-screen=facility]) #header {padding-bottom:4px;gap:20px}
 body.detail[data-screen=hospital] #header {padding-block:0 11px;gap:16px}
-body.detail[data-screen=hospital] #header .page-title {font-size:20px;line-height:30px}
+body.detail[data-screen=hospital] .app-shell {background:linear-gradient(to bottom,var(--pale),white 37.293%)}
+body.detail[data-screen=hospital] #header .page-title {font:700 20px/30px var(--body);color:var(--ink)}
 body.detail[data-screen=room] #header {gap:16px;padding-top:8px}
 .supplies-page .supply-step:first-child {margin-top:7px}
 
