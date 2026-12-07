@@ -74,3 +74,33 @@ body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
 .s-stage .s-provider[aria-pressed="false"] {background:white!important;box-shadow:inset 0 0 0 1px #c4c4c4!important}
 .s-stage[data-route="recipient"] :is([data-layer="선택한 사람 · 하늘색 링"],[data-layer="선택 체크"]) {display:none}
 .s-stage [data-layer="Share / 받는 사람"][aria-pressed="true"] > :first-child {outline:2px solid #aed3fe;outline-offset:2px}
+
+.s-stage [data-layer="귀 포커스"] {box-shadow:none!important;background:transparent url(art/ear-focus.svg) center/contain no-repeat}
+.s-ear-sample > [data-layer="Frame"] {width:88px!important;height:67px!important;transform:translate(8px,6px)!important;border-radius:13px;background:url(art/pomeranian-ear-photo.webp) center 38%/cover}
+.s-ear-sample > [data-layer="Frame"] > * {display:none}
+.s-attached-photo {overflow:hidden}
+.s-attached-photo img {display:block;width:100%;height:100%;object-fit:cover}
+.s-ear-detail {position:absolute;left:12px;bottom:12px;width:56px;height:56px;border-radius:50%;border:1px solid #c9def5;background:#fff center/84% auto no-repeat;pointer-events:none}
+.s-shape-choice[aria-pressed="true"] > :first-child {background:#eef6ff!important;box-shadow:inset 0 0 0 2px #aed3fe!important}
+.s-shape-choice[aria-pressed="false"] > :first-child {background:#fff!important;box-shadow:inset 0 0 0 1px #e0dfe4!important}
+
+.s-stage .s-frame.s-room {height:auto!important;display:grid;padding:58px 16px 16px;grid-template-columns:minmax(0,1fr) 56px 56px;gap:4px;
+  grid-template-areas:"heading heading heading" "stage stage stage" "welcome toy pet" "hint toy pet" "record-heading record-heading record-heading" "actions actions actions" "tabs tabs tabs"}
+.s-stage .s-room-section {position:relative;transform:none!important;min-width:0}
+.s-room-section[data-layer="두부의 방 · 헤더"] {width:auto!important;height:auto!important;margin:0 4px 20px 40px;overflow:visible!important}
+.s-room-section[data-layer="두부의 방 · 헤더"] > .s-text,
+.s-room-section[data-layer="방 상호작용"] > .s-text {position:static;transform:none!important;width:auto!important;height:auto!important;white-space:normal!important;overflow:visible;overflow-wrap:anywhere;line-height:1.2!important}
+.s-room-section[data-layer="두부의 방 · 헤더"] > .s-text + .s-text {margin-top:5px;line-height:1.45!important}
+.s-stage .s-room .s-named > span {overflow:visible;max-height:none}
+.s-room-section[data-layer="두부의 3D 방 · 미리보기"] {margin-bottom:16px}
+.s-room-section[data-layer="방 상호작용"],.s-room-section[data-layer="두부를 쓰다듬으면 반응해요"] {width:auto!important;height:auto!important;margin-left:6px;align-self:center;white-space:normal!important;overflow:visible!important}
+.s-room-section[data-layer="Quick Record"] {margin:12px 0 4px 6px}
+.s-room-section[data-layer="Quick actions"],.s-room-section[data-layer^="GNB ·"] {justify-self:center}
+.s-room-section[data-layer^="GNB ·"] {margin-top:8px;backdrop-filter:blur(14px)}
+.s-room [data-layer="에너지 텍스트"] {overflow:visible!important}
+.s-room [data-layer="에너지 수치"] {height:34px!important;line-height:1.1!important}
+
+@media (prefers-reduced-motion:no-preference) {
+  .s-stage :is([data-id="28452"],[data-id="29469"],[data-id="32540"],[data-id="33747"],[data-id="34754"]) {animation:s-art-hover 2.8s ease-in-out infinite}
+  @keyframes s-art-hover {0%,100% {translate:0 0} 50% {translate:0 -7px}}
+}

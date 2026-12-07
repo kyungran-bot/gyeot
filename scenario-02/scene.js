@@ -14,7 +14,7 @@ window.petScenario = (() => {
   const overlays = ['ear-details','face-details','saved'];
   const cache = new Map();
   let go,toast,quickDialog;
-  let version=0, timer, observer, current, frame, overlay, roomScroll;
+  let version=0, timer, observer, current, frame, overlay;
   const draftKey='gyeot:scenario-02';
   let draft={name:'',species:'Dog',photos:[1,4],habits:['꼬리 흔들기','간식 기다리기'],strength:50,energy:88};
   try {Object.assign(draft, JSON.parse(localStorage.getItem(draftKey)||'{}'))} catch {}
@@ -121,7 +121,7 @@ window.petScenario = (() => {
     for(const name of ['뒤로가기','뒤로','이전 화면','icon/back','WF/Icon/chevron-left']){
       const old=layer(name);if(old)old.hidden=true;
     }
-    if(current.startsWith('room'))layer('Group 33804').hidden=true;
+    if(current.startsWith('room'))frame.querySelector(':scope > [data-layer="Group 33804"]').hidden=true;
     (overlay?.parentElement||frame).append(control);
   }
   function pick(node,label,fn){
@@ -146,13 +146,12 @@ window.petScenario = (() => {
   }
   async function fragment(id){
     if(!cache.has(id)){
-      const job=fetch('scenario-02/'+id+'.html?v=invite-cloud-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
+      const job=fetch('scenario-02/'+id+'.html?v=stage-room-2').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
       cache.set(id,job);
     }
     return cache.get(id);
   }
   function leave(){
-    if(roomScroll){window.removeEventListener('scroll',roomScroll);window.removeEventListener('resize',roomScroll);roomScroll=null}
     ++version;clearTimeout(timer);observer?.disconnect();overlay=null}
   async function open(slug,app){
     if(app)({go,toast,quickDialog,render:renderApp}=app);
@@ -249,6 +248,7 @@ window.petScenario = (() => {
     if(current==='photos'){setupGallery();return}
     if(['candidate','candidates'].includes(current)){
       const original = current==='candidates';
+      pick(layer('Ellipse 45'),original?'돌려서 보기':'정면으로 보기',()=>navigate(original?'candidate':'candidates'));
       const main = Array.from(frame.children).find(n=>n.dataset.artwork && parseFloat(n.style.width)>160);
       pick(main,'다른 모습 보기',()=>navigate(original?'candidate':'candidates'));
       const thumbs=Array.from(frame.children).filter(n=>n.dataset.artwork && parseFloat(n.style.width)<100);
@@ -350,30 +350,54 @@ window.petScenario = (() => {
       if(tab.dataset.layer==='귀'||tab.dataset.layer==='꼬리'){navigate(tab.dataset.layer==='귀'?'adjust':'tail');return}
       draft.part=tab.dataset.layer==='얼굴 무늬'?'얼굴':tab.dataset.layer;persist();navigate('reference')
     }));
-    const options=Array.from(layer('귀 모양').children);
-    const pet = byId('36438');
-    const tailPreviews = Array.from(frame.querySelectorAll('[data-layer$="귀 미리보기"] > [data-artwork]')).filter(node=>node!==pet);
+    const group=layer('귀 모양');
+    for(const attr of ['role','tabindex','data-target','aria-label'])group.removeAttribute(attr);
+    const options=Array.from(group.children);
+    const tail=current==='tail';
+    const previews=Array.from(frame.querySelectorAll(':scope > [data-layer$="귀 미리보기"] > [data-artwork]'));
+    const pet=byId(tail?'36438':'35577');
+    let detail;
+    if(!tail){
+      detail=document.createElement('div');detail.className='s-ear-detail';detail.hidden=true;
+      layer('보리 미리보기').append(detail);
+    }
     function preview(index){
-      options.forEach((node,i)=>mark(node,i===index));
-      if(pet && tailPreviews[index])pet.style.backgroundImage=tailPreviews[index].style.backgroundImage;
+      options.forEach((node,i)=>{
+        node.setAttribute('aria-pressed',String(i===index));
+        node.classList.add('s-shape-choice');
+      });
+      if(tail)pet.style.backgroundImage=previews[index].style.backgroundImage;
+      else{
+        detail.hidden=false;
+        detail.style.backgroundImage=previews[index].style.backgroundImage;
+        detail.setAttribute('role','img');detail.setAttribute('aria-label',options[index].textContent.trim()+' 미리보기');
+      }
     }
     options.forEach((node,i)=>pick(node,node.textContent,()=>{
-      draft[current]=i;persist();
-      if(current==='adjust')navigate('tail');else preview(i);
+      draft[current]=i;persist();preview(i);
     }));
-    if(options[draft[current]])preview(draft[current]);
+    preview(options[draft[current]]?draft[current]:0);
+    pick(layer('Ellipse 45'),tail?'정면으로 보기':'돌려서 보기',()=>navigate(tail?'adjust':'tail'));
   }
   function setupReference(){
     const part=draft.part||'귀';
     if(part!=='귀')frame.querySelectorAll('.s-text>span').forEach(s=>s.textContent=s.textContent.replace(/귀가/g,part+' 부위가').replace(/귀/g,part));
     const changePhoto=()=>chooseFile(false,files=>{if(referenceUrl)URL.revokeObjectURL(referenceUrl);referenceUrl=URL.createObjectURL(files[0]);if(current==='reference')navigate('attached');else open('attached')});
     if(current==='reference'){
-      pick(layer('사진 선택 예시'),'예시 사진 선택',()=>{if(referenceUrl)URL.revokeObjectURL(referenceUrl);referenceUrl='';navigate('attached')});
+      const sample=layer('사진 선택 예시');
+      if(part==='귀')sample.classList.add('s-ear-sample');
+      const selectExample=()=>{if(referenceUrl)URL.revokeObjectURL(referenceUrl);referenceUrl='';navigate('attached')};
+      pick(sample,'예시 사진 선택',selectExample);
+      pick(layer('예시 사진 선택'),'이 사진 붙이기',selectExample);
       return
     }
     if(current==='attached'){
       pick(byId('43862'),'사진 바꾸기',()=>navigate('reference'));pick(layer('원본 비교 누르기'),'사진 추가하기',changePhoto);
-      const photo=layer('붙인 귀 사진');if(referenceUrl&&photo){photo.style.background='center/contain no-repeat url('+referenceUrl+')';photo.replaceChildren()}return
+      const photo=layer('붙인 귀 사진');
+      if(referenceUrl||part==='귀'){
+        const image=new Image();image.src=referenceUrl||'scenario-02/art/pomeranian-ear-photo.webp';image.alt=part+' 참고 사진';
+        photo.classList.add('s-attached-photo');photo.replaceChildren(image);
+      }return
     }
     const range=document.createElement('input');range.type='range';range.className='s-adjust';range.min='0';range.max='100';range.value=current==='original'?71:draft.strength;range.setAttribute('aria-label','사진 반영 정도');frame.append(range);
     const fill=layer('변화량 50%'),knob=layer('변화량 손잡이');
@@ -413,9 +437,10 @@ window.petScenario = (() => {
   function setupRoom(){
     const stage=layer('두부의 3D 방 · 미리보기'),petAction=layer('Frame 33743');
     const arc=layer('에너지 88% · sky'),dot=layer('에너지 끝점');
+    arc.innerHTML='<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="none" stroke="white" stroke-width="3" pathLength="100" transform="rotate(-90 48 48)"/></svg>';
     function energyRing(){
       const fraction=Math.max(0,Math.min(1,draft.energy/100));
-      if(arc){arc.style.background='conic-gradient(white '+fraction+'turn, transparent 0)';arc.style.maskImage='radial-gradient(closest-side,transparent 92%,black 94%)'}
+      arc.firstElementChild.firstElementChild.setAttribute('stroke-dasharray',(fraction*100)+' 100');
       if(dot){const angle=2*Math.PI*fraction;dot.style.transform='translate('+(50+46*Math.sin(angle))+'px,'+(49-46*Math.cos(angle))+'px)'}
     }
     energyRing();
@@ -429,17 +454,15 @@ window.petScenario = (() => {
     [['오늘 기록','memo'],['사진 모으기','photo'],['소리 채집','sound']].forEach(([n,k])=>pick(layer(n,quick),n,()=>quickDialog(k)));
     const gnb=layer('GNB · 54번 동일 · Home');
     [['함께','together'],['기록','record'],['홈','home'],['준비','prepare'],['마이','my']].forEach(([n,k])=>pick(layer(n,gnb),n,()=>go(k)));
-    const restingTop=current==='room'?746:839;
-    const originalHeight=parseFloat(frame.style.height);
-    frame.style.minHeight='937px';
-    roomScroll=()=>{
-      const bounds=frame.getBoundingClientRect(),scale=bounds.width/390;
-      const visibleBottom=Math.min(innerHeight/scale,originalHeight);
-      const top=current==='room-toy'?839:Math.min(839,Math.max(0,Math.min(restingTop,visibleBottom-98)-bounds.top/scale));
-      gnb.style.transform='translate(15px,'+top+'px)';
-    };
-    gnb.style.backdropFilter='blur(14px)';roomScroll();
-    window.addEventListener('scroll',roomScroll,{passive:true});window.addEventListener('resize',roomScroll);
+    frame.classList.add('s-room');
+    const layout=[
+      ['두부의 방 · 헤더','heading'],['두부의 3D 방 · 미리보기','stage'],['방 상호작용','welcome'],
+      ['두부를 쓰다듬으면 반응해요','hint'],['Quick Record','record-heading'],['Quick actions','actions'],
+      ['GNB · 54번 동일 · Home','tabs'],[current==='room'?'Group 33816':'Frame 33746','toy'],['Frame 33743','pet']
+    ];
+    for(const [name,area] of layout){
+      const section=layer(name);section.classList.add('s-room-section');section.style.gridArea=area;
+    }
     if(current==='room-toy'){
       const item=new Image();item.alt='애착물건';item.src='assets/bori-mouse-toy.png';
       item.style.cssText='position:absolute;width:65px;left:218px;top:321px;pointer-events:none';stage.append(item);
