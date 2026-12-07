@@ -58,12 +58,72 @@ window.petScenario = (() => {
     });
   }
   function persist(){try{localStorage.setItem(draftKey,JSON.stringify(draft))}catch{}}
-  function goScreen(name){go('scenario-02/'+name)}
-  function back(fallback='my'){
-    if(history.state?.petPrevious){history.back();return}
-    if(screens[fallback])goScreen(fallback);else go(fallback);
+  // Each choice within one screen occupies one browser-history entry.
+  const sameStep = {
+    'species-selected':'species', 'companion-selected':'companion', album:'source',
+    recipient:'recipients', 'backup-selected':'backup', progress:'importing', imported:'importing',
+    candidate:'candidates', tail:'adjust', original:'strength', 'compare-after':'compare',
+    'habits-selected':'habits', 'room-toy':'room'
+  };
+  // For direct links, provide a route back even when there is no prior in-app visit.
+  const parentStep = {
+    name:'start', gender:'name', species:'gender', companion:'species', source:'companion',
+    invite:'source', envelope:'invite', recipients:'envelope', invited:'envelope',
+    backup:'source', cloud:'backup', importing:'cloud', photos:'source', candidates:'photos',
+    adjust:'candidates', studio:'adjust', reference:'studio', attached:'reference',
+    strength:'attached', compare:'adjust', 'ear-details':'compare', 'face-details':'compare',
+    saved:'compare', habits:'compare', room:'habits'
+  };
+  const step = screen => sameStep[screen] || screen;
+  const address = screen => '#/scenario-02/' + screen;
+  let renderApp;
+
+  function initializeHistory(){
+    if(!/^#\/?scenario-02(?:[/?]|$)/.test(location.hash))return;
+    const navigation=performance.getEntriesByType('navigation')[0];
+    if(navigation?.type==='reload'){
+      history.replaceState({petScreen:'start',petParent:null},'',address('start'));
+    }
   }
-  function navigate(name){if(name===current)return;goScreen(name)}
+  function ensureHistory(screen){
+    if(history.state?.petScreen===screen)return;
+    const path=[screen];
+    while(parentStep[step(path[0])])path.unshift(parentStep[step(path[0])]);
+    path.forEach((name,index)=>{
+      const state={petScreen:name,petParent:path[index-1]||null};
+      if(name==='start' && path.length>1)state.splashSeen=true;
+      if(index===0)history.replaceState(state,'',address(name));
+      else history.pushState(state,'',address(name));
+    });
+  }
+  function back(){
+    if(!history.state?.petParent)return;
+    clearTimeout(timer);
+    history.back();
+  }
+  function navigate(name){
+    if(name===current)return;
+    clearTimeout(timer);
+    const entry=history.state;
+    if(entry?.petParent===name){back();return}
+    const replace=step(name)===step(current);
+    const state={petScreen:name,petParent:replace?entry?.petParent:current};
+    if(replace)history.replaceState(state,'',address(name));
+    else history.pushState(state,'',address(name));
+    renderApp();
+  }
+  function installBack(){
+    // Reuse Scenario 01's actual navigation link, including its icon and accessible name.
+    const control=document.querySelector('#header a[aria-label="뒤로가기"]').cloneNode(true);
+    control.classList.add('s-back');
+    control.href=address(history.state.petParent);
+    control.onclick=e=>{e.preventDefault();e.stopPropagation();back()};
+    for(const name of ['뒤로가기','뒤로','이전 화면','icon/back','WF/Icon/chevron-left']){
+      const old=layer(name);if(old)old.hidden=true;
+    }
+    if(current.startsWith('room'))layer('Group 33804').hidden=true;
+    (overlay?.parentElement||frame).append(control);
+  }
   function pick(node,label,fn){
     if(!node)return;
     node.setAttribute('role','button');node.tabIndex=0;node.setAttribute('aria-label',label);callbacks.set(node,fn);
@@ -95,11 +155,10 @@ window.petScenario = (() => {
     if(roomScroll){window.removeEventListener('scroll',roomScroll);window.removeEventListener('resize',roomScroll);roomScroll=null}
     ++version;clearTimeout(timer);observer?.disconnect();overlay=null}
   async function open(slug,app){
-    if(app)({go,toast,quickDialog}=app);
-    const previous=current,wasInside=!!document.querySelector('.s-stage');
+    if(app)({go,toast,quickDialog,render:renderApp}=app);
     leave();const token=version;
     current=Object.hasOwn(screens,slug)?slug:'start';
-    if(wasInside && previous!==current && !history.state?.petPrevious)history.replaceState({petPrevious:previous},'');
+    ensureHistory(current);
     const main=document.getElementById('main');
     const previousStage=main.querySelector('.s-stage');if(previousStage)previousStage.inert=true;
     const stage=document.createElement('div');stage.className='s-stage';stage.dataset.route=current;stage.setAttribute('aria-label','반려 캐릭터 만들기');
@@ -116,7 +175,7 @@ window.petScenario = (() => {
       main.replaceChildren(stage);frame=stage.firstElementChild;
       if(extra){const shade=document.createElement('div');shade.className='s-sheet-mask'+(current==='saved'?' s-confirm':'');shade.innerHTML=extra;
         Array.from(frame.children).forEach(n=>n.inert=true);frame.append(shade);shade.firstElementChild.setAttribute('role','dialog');shade.firstElementChild.setAttribute('aria-modal','true');
-        shade.firstElementChild.style.pointerEvents='auto';shade.onclick=e=>{if(e.target===shade)navigate('compare')};overlay=shade.firstElementChild;}
+        shade.firstElementChild.style.pointerEvents='auto';shade.onclick=e=>{if(e.target===shade)back()};overlay=shade.firstElementChild;}
       const rescale=()=>{frame.style.zoom=String(stage.clientWidth/390)};
       rescale();observer=new ResizeObserver(rescale);observer.observe(stage);
       stage.addEventListener('click',handleClick);
@@ -137,9 +196,14 @@ window.petScenario = (() => {
   function setup(){
     const root=overlay||frame;
     applyName(frame);
-    const backs={name:'my',gender:'name',species:'gender',photos:'source',candidates:'photos',candidate:'photos',adjust:'candidates',tail:'candidate',compare:'adjust','compare-after':'adjust',habits:'compare','habits-selected':'compare',room:'my','room-toy':'my'};
-    ['이전 화면','icon/back','WF/Icon/chevron-left'].forEach(n=>pick(layer(n),'뒤로',()=>back(backs[current]||'my')));
-    if(current==='start'){timer=setTimeout(()=>{if(current==='start')navigate('name')},1400);return}
+    if(current==='start'){
+      if(!history.state.splashSeen){
+        history.replaceState({...history.state,splashSeen:true},'');
+        timer=setTimeout(()=>navigate('name'),1400);
+      }
+      return;
+    }
+    installBack();
     if(['importing','progress'].includes(current)){
       frame.removeAttribute('role');frame.removeAttribute('tabindex');frame.removeAttribute('data-target');
       if(current==='importing'&&draft.provider)frame.querySelectorAll('.s-text>span').forEach(s=>s.textContent=s.textContent.replace('네이버',draft.provider));
@@ -194,7 +258,7 @@ window.petScenario = (() => {
     if(['compare','compare-after'].includes(current)){setupComparison();return}
     if(overlay){
       pick(layer('이 부분 다시 보정하기',overlay),'이 부분 다시 보정하기',()=>navigate('adjust'));
-      pick(layer('확인했어요',overlay),'확인했어요',()=>navigate('compare'));
+      pick(layer('확인했어요',overlay),'확인했어요',back);
       pick(layer('보리 다시 보기',overlay),'저장한 모습 확인',()=>{draft.saved=true;persist();navigate('habits')});return
     }
     if(current.startsWith('habits')){setupHabits();return}
@@ -336,7 +400,6 @@ window.petScenario = (() => {
     }
     setText(layer('에너지 수치'),String(draft.energy));pick(petAction,'쓰다듬기',pet);
     const subtitle=layer('꼬리 흔들기 · 간식 기다리기를 좋아해요');if(draft.habits.length)setText(subtitle,draft.habits.join(' · ')+'를 좋아해요');else setText(subtitle,(draft.name||'두부')+' · 방에서 기다리고 있어요');
-    pick(layer('Group 33804'),'뒤로',()=>go('home'));
     const quick=layer('Quick actions');
     [['오늘 기록','memo'],['사진 모으기','photo'],['소리 채집','sound']].forEach(([n,k])=>pick(layer(n,quick),n,()=>quickDialog(k)));
     const gnb=layer('GNB · 54번 동일 · Home');
@@ -362,5 +425,5 @@ window.petScenario = (() => {
     const control=layer('원본 비교 누르기',stage);
     if(control)pick(control,control.textContent.trim()||'보정 화면으로',()=>navigate('strength'));
   }
-  return {open,leave};
+  return {open,leave,initializeHistory};
 })();

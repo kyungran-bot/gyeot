@@ -62,3 +62,5 @@ body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
 .s-stage [data-layer="이름 또는 연락처 검색"]:has(input:not(:placeholder-shown)) .s-text {visibility:hidden}
 
 .s-stage [data-id="42857"] {white-space:pre}
+
+.s-stage .s-back {position:absolute;left:4px;top:51px;z-index:12;width:44px;height:44px;display:grid;place-items:center;color:#45414e;pointer-events:auto}
