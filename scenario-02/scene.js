@@ -60,7 +60,7 @@ window.petScenario = (() => {
   function persist(){try{localStorage.setItem(draftKey,JSON.stringify(draft))}catch{}}
   // Each choice within one screen occupies one browser-history entry.
   const sameStep = {
-    'species-selected':'species', 'companion-selected':'companion', album:'source',
+    'species-selected':'species', 'companion-selected':'companion',
     recipient:'recipients', 'backup-selected':'backup', progress:'importing', imported:'importing',
     candidate:'candidates', tail:'adjust', original:'strength', 'compare-after':'compare',
     'habits-selected':'habits', 'room-toy':'room'
@@ -68,8 +68,8 @@ window.petScenario = (() => {
   // For direct links, provide a route back even when there is no prior in-app visit.
   const parentStep = {
     name:'start', gender:'name', species:'gender', companion:'species', source:'companion',
-    invite:'source', envelope:'invite', recipients:'envelope', invited:'envelope',
-    backup:'source', cloud:'backup', importing:'cloud', photos:'source', candidates:'photos',
+    album:'source', invite:'album', envelope:'invite', recipients:'envelope', invited:'recipients',
+    backup:'invited', cloud:'backup', importing:'cloud', photos:'source', candidates:'photos',
     adjust:'candidates', studio:'adjust', reference:'studio', attached:'reference',
     strength:'attached', compare:'adjust', 'ear-details':'compare', 'face-details':'compare',
     saved:'compare', habits:'compare', room:'habits'
@@ -146,7 +146,7 @@ window.petScenario = (() => {
   }
   async function fragment(id){
     if(!cache.has(id)){
-      const job=fetch('scenario-02/'+id+'.html?v=art-2').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
+      const job=fetch('scenario-02/'+id+'.html?v=invite-cloud-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
       cache.set(id,job);
     }
     return cache.get(id);
@@ -228,12 +228,23 @@ window.petScenario = (() => {
     if(current.startsWith('companion')){
       layers('Option').forEach(node=>pick(node,node.textContent,()=>{draft.companion=node.textContent;persist();if(current==='companion')navigate('companion-selected');else layers('Option').forEach(n=>mark(n,n===node))}));return
     }
-    if(current==='invite'){const envelope=Array.from(frame.children).find(n=>n.style.background.includes('webp'));pick(envelope,'초대장 열기',()=>navigate('envelope'))}
+    if(current==='invite')pick(byId('28452'),'초대장 열기',()=>navigate('envelope'));
+    if(current==='envelope')pick(byId('29469'),'초대장 보내기',()=>navigate('recipients'));
     if(['recipients','recipient'].includes(current)){setupShare();return}
     if(current==='cloud'){
-      const names=['구글','네이버','카카오'];const options=names.map(n=>layer(n+' 연결'));
-      options.forEach((node,i)=>pick(node,names[i],()=>{draft.provider=names[i];persist();options.forEach((el,j)=>mark(el,i===j))}));
-      pick(layer('선택한 클라우드 연결하기'),'연결하기',()=>{draft.provider||='네이버';persist();toast('예시 사진으로 가져오기 과정을 체험해요.');navigate('importing')});return
+      const names=['구글','네이버','카카오'];
+      const options=names.map(name=>layer(name+' 연결'));
+      function selectProvider(name){
+        draft.provider=name;
+        options.forEach((node,i)=>node.setAttribute('aria-pressed',String(names[i]===name)));
+        persist();
+      }
+      options.forEach((node,i)=>{
+        node.classList.add('s-provider');
+        pick(node,names[i],()=>selectProvider(names[i]));
+      });
+      selectProvider(names.includes(draft.provider)?draft.provider:names[0]);
+      pick(layer('선택한 클라우드 연결하기'),'연결하기',()=>{toast('예시 사진으로 가져오기 과정을 체험해요.');navigate('importing')});return
     }
     if(current==='photos'){setupGallery();return}
     if(['candidate','candidates'].includes(current)){
@@ -304,19 +315,33 @@ window.petScenario = (() => {
     pick(layer('WF/Button'),'다음',()=>chosen.length===3?navigate('candidates'):toast('정면·옆모습·전신 사진 세 장을 골라주세요.'));draw()
   }
   function setupShare(){
-    const recipients=layers('Share / 받는 사람');const select=el=>{draft.recipient=el.textContent.trim();persist();if(current==='recipients')navigate('recipient');else{recipients.forEach(n=>mark(n,n===el));setText(layer('선택한 사람에게 초대장 보내기'),draft.recipient+'에게 초대장 보내기')}};
-    recipients.forEach(el=>pick(el,el.textContent,()=>select(el)));
-    const search=layer('이름 또는 연락처 검색');if(search){const input=document.createElement('input');input.className='s-search';input.placeholder='이름 또는 연락처 검색';input.setAttribute('aria-label',input.placeholder);input.oninput=()=>recipients.forEach(n=>n.hidden=!n.textContent.includes(input.value.trim()));search.append(input)}
+    const recipients=layers('Share / 받는 사람');
+    const nameOf=node=>layer('가족',node).textContent.trim();
     const send=layer('선택한 사람에게 초대장 보내기');
-    if(send){setText(send,(draft.recipient||'엄마')+'에게 초대장 보내기');pick(send,send.textContent,()=>shareInvite(true))}
-    ['링크 복사','카카오톡','메시지','더보기'].forEach(label=>{const textNode=layer(label);if(textNode)pick(textNode.parentElement,label,()=>shareInvite(false,label==='링크 복사'))});
+    function updateSelection(){
+      recipients.forEach(node=>node.setAttribute('aria-pressed',String(current==='recipient'&&nameOf(node)===draft.recipient)));
+      if(!send)return;
+      const label=draft.recipient+'에게 초대장 보내기';
+      setText(send,label);
+      pick(send,label,()=>navigate('invited'));
+    }
+    recipients.forEach(node=>pick(node,nameOf(node),()=>{
+      draft.recipient=nameOf(node);persist();
+      if(current==='recipients')navigate('recipient');
+      else updateSelection();
+    }));
+    if(current==='recipient'&&!recipients.some(node=>nameOf(node)===draft.recipient))draft.recipient=nameOf(recipients[0]);
+    const inner=send?.querySelector('[data-target]');
+    if(inner)for(const attr of ['role','tabindex','data-target','aria-label'])inner.removeAttribute(attr);
+    updateSelection();
+    const search=layer('이름 또는 연락처 검색');if(search){const input=document.createElement('input');input.className='s-search';input.placeholder='이름 또는 연락처 검색';input.setAttribute('aria-label',input.placeholder);input.oninput=()=>recipients.forEach(n=>n.hidden=!n.textContent.includes(input.value.trim()));search.append(input)}
+    ['링크 복사','카카오톡','메시지','더보기'].forEach(label=>{const textNode=layer(label);if(textNode)pick(textNode.parentElement,label,()=>shareInvite(label==='링크 복사'))});
   }
-  async function shareInvite(complete,copy=false){
+  async function shareInvite(copy=false){
     const url=new URL(location.href);url.hash='/scenario-02/photos';
     try{
       if(!copy&&navigator.share){await navigator.share({title:'곁 · 가족 초대장',text:'함께한 사진을 골라봐요.',url:url.href})}
       else {await navigator.clipboard.writeText(url.href);toast('초대 링크를 복사했어요. 가족에게 보내주세요.')}
-      if(complete)navigate('invited')
     }catch(e){if(e.name!=='AbortError')toast('공유할 수 없어요. 브라우저의 공유 기능을 이용해 주세요.')}
   }
   function setupAdjustment(){
