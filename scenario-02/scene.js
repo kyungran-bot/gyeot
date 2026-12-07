@@ -146,7 +146,7 @@ window.petScenario = (() => {
   }
   async function fragment(id){
     if(!cache.has(id)){
-      const job=fetch('scenario-02/'+id+'.html?v=stage-room-2').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
+      const job=fetch('scenario-02/'+id+'.html?v=folded-preview-1').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).catch(e=>{cache.delete(id);throw e});
       cache.set(id,job);
     }
     return cache.get(id);
@@ -212,7 +212,7 @@ window.petScenario = (() => {
       const field=layer('Teks Field');field.removeAttribute('role');field.removeAttribute('tabindex');field.removeAttribute('data-target');
       layer('Frame 2010',field).hidden=true;
       const form=document.createElement('form');form.className='s-name';form.innerHTML='<input aria-label="반려동물 이름" placeholder="이름을 입력해주세요." enterkeyhint="next" required><button aria-label="다음" type="submit"></button>';
-      form.elements[0].value=draft.name;form.onsubmit=e=>{e.preventDefault();const name=form.elements[0].value.trim();if(!name){form.elements[0].focus();return}draft.name=name;persist();navigate('gender')};field.append(form);return
+      form.elements[0].value=draft.name;form.onsubmit=e=>{e.preventDefault();const name=form.elements[0].value.trim();if(!name){form.elements[0].focus();return}draft.name=name;draft.visitedPhotoStudio=false;persist();navigate('gender')};field.append(form);return
     }
     if(current==='gender'){
       ['He','She'].forEach((s,i)=>hot(frame,44+i*150,383,136,138,s,()=>{draft.gender=s;persist();navigate('species')}));return
@@ -260,6 +260,7 @@ window.petScenario = (() => {
     }
     if(['adjust','tail'].includes(current)){setupAdjustment();return}
     if(current==='studio'){
+      draft.visitedPhotoStudio=true;persist();
       ['귀','얼굴','꼬리'].forEach(part=>pick(layer(part+' 사진'),part+' 사진 선택',()=>{draft.part=part;persist();navigate('reference')}));
       pick(layer('귀 사진으로 시작'),'귀 사진으로 시작하기',()=>{draft.part='귀';persist();navigate('reference')});return
     }
@@ -356,6 +357,7 @@ window.petScenario = (() => {
     const tail=current==='tail';
     const previews=Array.from(frame.querySelectorAll(':scope > [data-layer$="귀 미리보기"] > [data-artwork]'));
     const pet=byId(tail?'36438':'35577');
+    if(draft.visitedPhotoStudio&&!tail)pet.style.backgroundImage='url(scenario-02/art/6377509aa8bf.webp)';
     let detail;
     if(!tail){
       detail=document.createElement('div');detail.className='s-ear-detail';detail.hidden=true;
@@ -366,7 +368,12 @@ window.petScenario = (() => {
         node.setAttribute('aria-pressed',String(i===index));
         node.classList.add('s-shape-choice');
       });
-      if(tail)pet.style.backgroundImage=previews[index].style.backgroundImage;
+      if(tail){
+        const choice=previews[index];
+        pet.style.backgroundImage=draft.visitedPhotoStudio
+          ? 'url(scenario-02/art/'+choice.dataset.artwork+'-refined.webp)'
+          : choice.style.backgroundImage;
+      }
       else{
         detail.hidden=false;
         detail.style.backgroundImage=previews[index].style.backgroundImage;
@@ -400,6 +407,7 @@ window.petScenario = (() => {
       }return
     }
     const range=document.createElement('input');range.type='range';range.className='s-adjust';range.min='0';range.max='100';range.value=current==='original'?71:draft.strength;range.setAttribute('aria-label','사진 반영 정도');frame.append(range);
+    pick(layer('보정 저장'),'이 모습으로 적용',()=>{draft.visitedPhotoStudio=true;persist();navigate('tail')});
     const fill=layer('변화량 50%'),knob=layer('변화량 손잡이');
     const paintTrack=()=>{const width=322*Number(range.value)/100;fill.style.width=width+'px';knob.style.transform='translate('+(22+width)+'px,575px)'};
     const picture=Array.from(layer('3D 보리 무대').children).findLast(el=>el.style.background.includes('webp'));

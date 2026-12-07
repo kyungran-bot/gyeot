@@ -73,7 +73,7 @@ body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
 .s-stage .s-provider[aria-pressed="true"] {background:#aed3fe!important;box-shadow:none!important}
 .s-stage .s-provider[aria-pressed="false"] {background:white!important;box-shadow:inset 0 0 0 1px #c4c4c4!important}
 .s-stage[data-route="recipient"] :is([data-layer="선택한 사람 · 하늘색 링"],[data-layer="선택 체크"]) {display:none}
-.s-stage [data-layer="Share / 받는 사람"][aria-pressed="true"] > :first-child {outline:2px solid #aed3fe;outline-offset:2px}
+.s-stage [data-layer="Share / 받는 사람"][aria-pressed="true"] > :first-child {box-shadow:inset 0 0 0 2px #aed3fe,inset 0 0 0 4px white}
 
 .s-stage [data-layer="귀 포커스"] {box-shadow:none!important;background:transparent url(art/ear-focus.svg) center/contain no-repeat}
 .s-ear-sample > [data-layer="Frame"] {width:88px!important;height:67px!important;transform:translate(8px,6px)!important;border-radius:13px;background:url(art/pomeranian-ear-photo.webp) center 38%/cover}
