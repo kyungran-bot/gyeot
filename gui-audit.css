@@ -496,7 +496,7 @@ body.gnb-view #navigation {
 .gnb-view .walk-panel .hub-heading {height:32px;margin:0 -2px}
 .gnb-view .walk-address {height:18px;margin:0 -2px 12px;font:400 12px/18px var(--body)}
 .walk-preview {position:relative}
-.gnb-view .walk-map {height:181px;border-radius:16px;mask-image:linear-gradient(black 84%,transparent)}
+.gnb-view .walk-map {height:auto;max-height:181px;aspect-ratio:322/181;object-fit:contain;border-radius:16px;mask-image:linear-gradient(black 84%,transparent)}
 .walk-preview i {position:absolute;top:40%;left:50%;width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 10px 6px #aed3fe,0 0 16px 16px #aed3fe99;transform:translate(-50%,-50%)}
 .walk-start {position:absolute;top:64%;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:16px;background:white;font:700 12px/18px var(--body);white-space:nowrap}
 .gnb-view .together-layout .special-panel {height:230px;padding:15px 15px 14px;margin:0 0 16px}
@@ -504,12 +504,19 @@ body.gnb-view #navigation {
 .gnb-view .special-content {gap:12px;padding:0 2px}
 .gnb-view .birthday-ring {width:160px;height:160px}
 .gnb-view .birthday-ring strong {top:77px}
-.gnb-view .anniversary-photo {width:min(44%,142px);height:154px}
+.gnb-view .anniversary-photo {width:min(44%,142px);height:auto;aspect-ratio:142/154}
+.gnb-view .anniversary-photo img:first-child {display:block;object-fit:contain}
 .gnb-view .anniversary-photo .anniversary-share {position:absolute;right:14px;bottom:14px;width:23px;height:23px}
 .gnb-view .letters-panel {height:83px;margin:0;padding-inline:15px}
 .gnb-view .family-memories {min-height:394px;margin-top:15px}
-.family-portraits {position:absolute;top:26px;right:22px;display:flex;align-items:center}
-.family-portraits img {width:34px;height:34px;margin-left:-8px}
+.family-intro {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px;padding:0 16px}
+.family-memories .family-intro h2,.family-memories .family-intro h3,.family-intro .family-subtitle {grid-column:1;max-width:none;margin:0}
+.family-intro h2 {grid-row:1}
+.family-intro h3 {grid-row:2}
+.family-intro .family-subtitle {grid-row:3}
+.family-intro .family-invite {position:static;grid-column:2;grid-row:3;justify-self:end}
+.family-portraits {grid-column:2;grid-row:1 / 3;display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.family-portraits img {display:block;width:clamp(26px,8vw,34px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%}
 .gnb-view .family-invite {top:68px}
 .gnb-view .memory-label {margin:23px 20px 18px 16px}
 .gnb-view .family-memories .memory-write {background:#aed3fe}
