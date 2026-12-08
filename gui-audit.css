@@ -588,9 +588,24 @@ body[data-screen=guide] #header .page-title,.guide-page,.guide-page :is(.lead,.s
 /* Paint the full tile, independently of the lettering and newspaper image. */
 .gnb-view .today-tile.dots {background:linear-gradient(135deg,#aed3fe,#eaf4ff);border:1px solid #aed3fe}
 .gnb-view .today-tile.dots::before {inset:0;background:radial-gradient(circle,#88a5c455 1px,transparent 1.5px) 0 0/8px 8px;mask-image:radial-gradient(ellipse at 20% 35%,black,transparent 82%)}
-body[data-screen=home] .app-shell {background:radial-gradient(ellipse 62% 38% at 34% 18%,#b3d7ff,transparent),linear-gradient(#eef6ff,white 50%);background-size:175% 120%,100% 100%;animation:home-sky 12s ease-in-out infinite alternate}
-body[data-screen=home] .room-blur {animation:room-sky 12s ease-in-out infinite alternate}
-@keyframes room-sky {from{transform:translate(-30px,-12px) scale(.94);opacity:.52}to{transform:translate(32px,18px) scale(1.14);opacity:.95}}
-@keyframes home-sky {from{background-position:5% 0%,center}to{background-position:95% 22%,center}}
-@media(prefers-reduced-motion:reduce){body[data-screen=home] :is(.app-shell,.room-blur) {animation:none}}
+body[data-screen=home] .app-shell {background:radial-gradient(ellipse 62% 38% at 34% 18%,#b3d7ff,transparent),linear-gradient(#eef6ff,white 50%);background-size:175% 120%,100% 100%}
+@media (prefers-reduced-motion:no-preference) {
+  body[data-screen=home] .app-shell {animation:home-sky 10s ease-in-out infinite alternate}
+  body[data-screen=home] .room-blur {animation:room-sky 8s ease-in-out infinite alternate}
+  body[data-screen=home] .room-dots {animation:room-dot-tide 9s ease-in-out infinite}
+}
+@keyframes home-sky {
+  from {background-position:5% 0%,center}
+  to {background-position:95% 22%,center}
+}
+@keyframes room-sky {
+  0% {transform:translate(-36px,-14px) scale(.94);opacity:.54}
+  52% {transform:translate(4px,13px) scale(1.1);opacity:.85}
+  100% {transform:translate(38px,-3px) scale(1.18);opacity:.98}
+}
+@keyframes room-dot-tide {
+  0%,100% {transform:translate(-2px,1px) scale(1.025);opacity:.16}
+  40% {transform:translate(3px,-4px) scale(1.045,1.035);opacity:.25}
+  72% {transform:translate(1px,3px) scale(1.035,1.05);opacity:.20}
+}
 .hospital-record-dialog::backdrop {background:rgb(38 52 71/.2);backdrop-filter:none}
