@@ -134,3 +134,22 @@ body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
   50% {translate:3px -8px;scale:1.04;opacity:.94}
   to {translate:13px 5px;scale:1.09;opacity:1}
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  body[data-screen=home] .room-blur {
+    translate:var(--ripple-x,0px) var(--ripple-y,0px);
+    transition:translate .38s ease-out;
+  }
+  body[data-screen=home] .room-dots {
+    translate:calc(var(--ripple-x,0px) * .3) calc(var(--ripple-y,0px) * .3);
+    transition:translate .48s ease-out;
+  }
+}
+/* Phone viewports in portrait, and touch phones rotated to landscape. */
+@media (max-width:600px) and (max-aspect-ratio:1/1), (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:1000px) {
+  body:is(.gnb-view,.detail) .app-shell::before {display:none}
+  body[data-screen]:not([data-screen="scenario-02"]) .app-shell {padding-top:env(safe-area-inset-top,0px)}
+  .s-stage [data-layer="StatusBar"] {display:none}
+  .s-stage:has(> .s-frame > [data-layer="StatusBar"]) {padding-top:env(safe-area-inset-top,0px)}
+  .s-stage > .s-frame:has(> [data-layer="StatusBar"]) {margin-top:-59px}
+}
