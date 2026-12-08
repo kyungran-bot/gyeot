@@ -206,7 +206,8 @@ window.petScenario = (() => {
       ['cloud','이전 폰 · 클라우드 연결'],
       ['family','가족 초대하고 사진 받기']
     ];
-    const paw=layer('Group 33801');
+    layer('Group 33801')?.remove();
+    layer('Rectangle 76')?.remove();
     const controls=choices.map(([key,label])=>{
       const card=layer(label).closest('[data-layer="Option"]');
       const check=card.firstElementChild;
@@ -227,7 +228,6 @@ window.petScenario = (() => {
         check.style.boxShadow=on?'none':'inset 0 0 0 1.5px #dce5ef';
         check.textContent=on?'✓':'';
       }
-      paw.style.backgroundImage='url(scenario-02/art/paw-'+(selected.has('local')?'filled':'outline')+'.svg)';
       next.setAttribute('aria-disabled',String(!selected.size));
       next.style.opacity=selected.size?'1':'.45';
     }
