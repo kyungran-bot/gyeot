@@ -497,6 +497,34 @@ window.petScenario = (() => {
     preview(options[draft[current]]?draft[current]:0);
     pick(layer('Ellipse 45'),tail?'정면으로 보기':'돌려서 보기',()=>navigate(tail?'adjust':'tail'));
   }
+  // Draw the registered ear frames over a stationary portrait so the face never doubles.
+  function prepareEarPreview(picture,initial){
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=584;
+    Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',pointerEvents:'none'});
+    const ctx=canvas.getContext('2d');
+    let amount=initial,ready=false;
+    const portrait=new Image(),ears=new Image();
+    portrait.src='scenario-02/art/6377509aa8bf.webp';
+    ears.src='scenario-02/art/right-ear-motion.webp';
+    function draw(value){
+      amount=value;
+      if(!ready)return;
+      ctx.clearRect(0,0,584,584);
+      ctx.drawImage(portrait,0,0,584,584);
+      ctx.clearRect(296,0,156,140);
+      const frameIndex=Math.round(value/5);
+      ctx.drawImage(ears,frameIndex*156,0,156,140,296,0,156,140);
+    }
+    Promise.all([portrait.decode(),ears.decode()]).then(()=>{
+      if(!picture.isConnected||!ctx)return;
+      ready=true;draw(amount);
+      picture.style.backgroundImage='none';
+      picture.append(canvas);
+      picture.parentElement.querySelector('[data-artwork="f15c2d59cce9"]')?.setAttribute('hidden','');
+    }).catch(()=>{});
+    return draw;
+  }
   function setupReference(){
     const part=draft.part||'귀';
     if(part!=='귀')frame.querySelectorAll('.s-text>span').forEach(s=>s.textContent=s.textContent.replace(/귀가/g,part+' 부위가').replace(/귀/g,part));
@@ -517,17 +545,18 @@ window.petScenario = (() => {
         photo.classList.add('s-attached-photo');photo.replaceChildren(image);
       }return
     }
-    const range=document.createElement('input');range.type='range';range.className='s-adjust';range.min='0';range.max='100';range.value=current==='original'?71:draft.strength;range.setAttribute('aria-label','사진 반영 정도');frame.append(range);
+    const range=document.createElement('input');range.type='range';range.className='s-adjust';range.min='0';range.max='100';range.value=draft.strength;range.setAttribute('aria-label','사진 반영 정도');frame.append(range);
     pick(layer('보정 저장'),'이 모습으로 적용',()=>{draft.visitedPhotoStudio=true;persist();navigate('tail')});
     const fill=layer('변화량 50%'),knob=layer('변화량 손잡이');
     const paintTrack=()=>{const width=322*Number(range.value)/100;fill.style.width=width+'px';knob.style.transform='translate('+(22+width)+'px,575px)'};
     const picture=Array.from(layer('3D 보리 무대').children).findLast(el=>el.style.background.includes('webp'));
     const originalArt='url(scenario-02/art/f15c2d59cce9.webp)';
-    let before;if(picture){before=picture.cloneNode(false);before.removeAttribute('data-id');before.style.backgroundImage=originalArt;picture.before(before)}
-    function strength(){paintTrack();if(picture)picture.style.opacity=current==='original'?0:Number(range.value)/100}
+    const earPreview=part==='귀'&&picture?prepareEarPreview(picture,Number(range.value)):null;
+    let before;if(picture&&!earPreview){before=picture.cloneNode(false);before.removeAttribute('data-id');before.style.backgroundImage=originalArt;picture.before(before)}
+    function strength(){paintTrack();if(earPreview)earPreview(Number(range.value));else if(picture)picture.style.opacity=current==='original'?0:Number(range.value)/100}
     range.oninput=()=>{draft.strength=Number(range.value);strength();persist()};strength();
     const hold=layer('원본 비교 누르기');pick(hold,'꾹 눌러 원본 보기',()=>{});
-    const show=()=>{if(picture)picture.style.opacity=0};const hide=()=>strength();
+    const show=()=>{if(earPreview)earPreview(0);else if(picture)picture.style.opacity=0};const hide=()=>strength();
     hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);show()};hold.onpointerup=hold.onpointercancel=hide;
     hold.onkeydown=e=>{if(e.key===' '||e.key==='Enter')show()};hold.onkeyup=hide;hold.onblur=hide;
   }
