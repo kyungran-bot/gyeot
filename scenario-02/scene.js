@@ -269,7 +269,7 @@ window.petScenario = (() => {
         for(const {name,ring,button} of controls){
           const selected=gender?draft.gender===name:current==='species-selected'&&draft.species===name;
           button.setAttribute('aria-pressed',String(selected));
-          ring.style.boxShadow=selected?'inset 0 0 0 3px #80b8fa':'';
+          ring.style.boxShadow=selected?'inset 0 0 0 2px #80b8fa':'';
         }
         if(next)next.hidden=!draft.gender;
       }
