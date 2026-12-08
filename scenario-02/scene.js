@@ -271,8 +271,23 @@ window.petScenario = (() => {
     if(current==='name'){
       const field=layer('Teks Field');field.removeAttribute('role');field.removeAttribute('tabindex');field.removeAttribute('data-target');
       layer('Frame 2010',field).hidden=true;
-      const form=document.createElement('form');form.className='s-name';form.innerHTML='<input aria-label="반려동물 이름" placeholder="이름을 입력해주세요." enterkeyhint="next" required><button aria-label="다음" type="submit"></button>';
-      form.elements[0].value=draft.name;form.onsubmit=e=>{e.preventDefault();const name=form.elements[0].value.trim();if(!name){form.elements[0].focus();return}draft.name=name;draft.visitedPhotoStudio=false;persist();navigate('gender')};field.append(form);return
+      const form=document.createElement('form');
+      form.id='pet-name-form';form.className='s-name';
+      form.innerHTML='<input aria-label="반려동물 이름" autocomplete="off" enterkeyhint="next" required>';
+      const input=form.elements[0];
+      input.value=history.state.enteredPetName||'';
+      const next=document.createElement('button');
+      next.type='submit';next.setAttribute('form',form.id);next.className='s-name-next';next.textContent='다음';
+      const update=()=>{next.hidden=!input.value.trim()};
+      input.addEventListener('input',update);update();
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const name=input.value.trim();
+        if(!name){input.focus();return}
+        history.replaceState({...history.state,enteredPetName:name},'');
+        draft.name=name;draft.visitedPhotoStudio=false;persist();navigate('gender');
+      };
+      field.append(form);frame.append(next);return
     }
     if(current==='gender' || current.startsWith('species')){
       const gender=current==='gender';
@@ -326,7 +341,10 @@ window.petScenario = (() => {
     if(current==='cloud'){
       const names=['구글','네이버','카카오'];
       const options=names.map(name=>layer(name+' 연결'));
+      const connect=layer('선택한 클라우드 연결하기');
       function selectProvider(name){
+        connect.setAttribute('aria-disabled',String(!name));
+        connect.style.opacity=name?'1':'.45';
         draft.provider=name;
         options.forEach((node,i)=>node.setAttribute('aria-pressed',String(names[i]===name)));
         persist();
@@ -335,8 +353,8 @@ window.petScenario = (() => {
         node.classList.add('s-provider');
         pick(node,names[i],()=>selectProvider(names[i]));
       });
-      selectProvider(names.includes(draft.provider)?draft.provider:names[0]);
-      pick(layer('선택한 클라우드 연결하기'),'연결하기',()=>{toast('예시 사진으로 가져오기 과정을 체험해요.');navigate('importing')});return
+      selectProvider('');
+      pick(connect,'연결하기',()=>{if(!draft.provider)return;toast('예시 사진으로 가져오기 과정을 체험해요.');navigate('importing')});return
     }
     if(current==='photos'){setupGallery();return}
     if(['candidate','candidates'].includes(current)){
