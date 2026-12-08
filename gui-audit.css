@@ -609,3 +609,12 @@ body[data-screen=home] .app-shell {background:radial-gradient(ellipse 62% 38% at
   72% {transform:translate(1px,3px) scale(1.035,1.05);opacity:.20}
 }
 .hospital-record-dialog::backdrop {background:rgb(38 52 71/.2);backdrop-filter:none}
+
+#dialog.memory-dialog {width:min(350px,calc(100% - 32px));padding:24px 20px 20px;border-radius:28px;color:var(--ink);max-height:calc(100svh - 32px)}
+#dialog.memory-dialog::backdrop {background:#34495742;backdrop-filter:none}
+.memory-dialog>.close {top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#eef6ff;color:#586472}
+.memory-dialog h2 {margin:0 44px 16px 2px;text-align:left;font:700 24px/32px var(--body)}
+.memory-dialog figure {margin:0 0 16px;overflow:hidden;border-radius:18px;background:#eef6ff}
+.memory-dialog figure img {display:block;width:100%;height:clamp(150px,32svh,248px);object-fit:cover;object-position:50% 35%}
+.memory-dialog figcaption {padding:14px 16px;color:#45414e;font:600 16px/24px var(--body)}
+.memory-dialog>.btn {width:100%;height:48px;border-radius:24px;background:#aed3fe;color:#45414e}
