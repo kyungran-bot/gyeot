@@ -236,15 +236,44 @@ window.petScenario = (() => {
       const form=document.createElement('form');form.className='s-name';form.innerHTML='<input aria-label="반려동물 이름" placeholder="이름을 입력해주세요." enterkeyhint="next" required><button aria-label="다음" type="submit"></button>';
       form.elements[0].value=draft.name;form.onsubmit=e=>{e.preventDefault();const name=form.elements[0].value.trim();if(!name){form.elements[0].focus();return}draft.name=name;draft.visitedPhotoStudio=false;persist();navigate('gender')};field.append(form);return
     }
-    if(current==='gender'){
-      ['He','She'].forEach((s,i)=>hot(frame,44+i*150,383,136,138,s,()=>{draft.gender=s;persist();navigate('species')}));return
-    }
-    if(current.startsWith('species')){
-      ['Dog','Cat','Ham','Rabbit','Bird','Etc.'].forEach((s,i)=>{
-        const b=hot(frame,60+(i%2)*167,251+Math.floor(i/2)*161,104,118,s,()=>{draft.species=s;persist();if(current==='species')navigate('species-selected');else open(current)});
-        b.setAttribute('aria-pressed',String(current==='species-selected'&&s===draft.species));
-        if(current==='species-selected'&&s===draft.species&&s!=='Dog')b.classList.add('s-species-selected');
-      });return
+    if(current==='gender' || current.startsWith('species')){
+      const gender=current==='gender';
+      // Arc start and end angles follow the rotated ellipse layers in the GUI.
+      const choices=gender ? [
+        ['He',37,15,345],['She',38,15,345]
+      ] : [
+        ['Dog',37,21,340],['Cat',42,21,340],['Ham',47,23,338],
+        ['Rabbit',48,21,317],['Bird',53,23,338],['Etc.',54,21,340]
+      ];
+      let next;
+      if(gender){
+        next=hot(frame,25,746,340,52,'다음',()=>navigate('species'));
+        next.textContent='다음';
+        Object.assign(next.style,{borderRadius:'24px',background:'#aed3fe',fontSize:'16px',fontWeight:'700',color:'#45414e'});
+      }
+      const controls=choices.map(([name,ellipse,start,end],i)=>{
+        const ring=layer('Ellipse '+ellipse);
+        ring.style.maskImage='conic-gradient(from 90deg, transparent '+start+'deg, black '+(start+0.4)+'deg '+(end-0.4)+'deg, transparent '+end+'deg)';
+        const label=layer(name);
+        label.removeAttribute('role');label.removeAttribute('tabindex');label.removeAttribute('data-target');
+        const x=gender?44+i*152:60+(i%2)*168;
+        const y=gender?383:251+Math.floor(i/2)*161;
+        const button=hot(frame,x,y,gender?136:104,gender?138:118,name,()=>{
+          if(gender){draft.gender=name;persist();refresh();return}
+          draft.species=name;persist();
+          if(current==='species')navigate('species-selected');else open(current);
+        });
+        return {name,ring,button};
+      });
+      function refresh(){
+        for(const {name,ring,button} of controls){
+          const selected=gender?draft.gender===name:current==='species-selected'&&draft.species===name;
+          button.setAttribute('aria-pressed',String(selected));
+          ring.style.boxShadow=selected?'inset 0 0 0 3px #80b8fa':'';
+        }
+        if(next)next.hidden=!draft.gender;
+      }
+      refresh();return
     }
     if(current.startsWith('companion')){
       layers('Option').forEach(node=>pick(node,node.textContent,()=>{draft.companion=node.textContent;persist();if(current==='companion')navigate('companion-selected');else layers('Option').forEach(n=>mark(n,n===node))}));return
