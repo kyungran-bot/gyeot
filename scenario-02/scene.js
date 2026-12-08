@@ -198,6 +198,44 @@ window.petScenario = (() => {
     if(save && ['compare','compare-after'].includes(current)){navigate('saved');return}
     const next=slugs[el.dataset.target];if(next)navigate(next);
   }
+  function setupPhotoSources(){
+    const selected=new Set(draft.photoSources || []);
+    const next=layer('WF/Button');
+    const choices=[
+      ['local','내 앨범에서 불러오기'],
+      ['cloud','이전 폰 · 클라우드 연결'],
+      ['family','가족 초대하고 사진 받기']
+    ];
+    const paw=layer('Group 33801');
+    const controls=choices.map(([key,label])=>{
+      const card=layer(label).closest('[data-layer="Option"]');
+      const check=card.firstElementChild;
+      check.replaceChildren();
+      Object.assign(check.style,{display:'grid',placeItems:'center',background:'white',borderRadius:'50%',color:'#45414e',fontSize:'15px',fontWeight:'700'});
+      pick(card,label,()=>{
+        if(selected.has(key))selected.delete(key);else selected.add(key);
+        draft.photoSources=[...selected];persist();refresh();
+      });
+      return {key,card,check};
+    });
+    function refresh(){
+      for(const {key,card,check} of controls){
+        const on=selected.has(key);
+        card.setAttribute('aria-pressed',String(on));
+        card.style.backgroundColor=on?'#aed3fe':'#fff';
+        card.style.boxShadow='inset 0 0 0 1px '+(on?'#aed3fe':'#c4c4c4');
+        check.style.boxShadow=on?'none':'inset 0 0 0 1.5px #dce5ef';
+        check.textContent=on?'✓':'';
+      }
+      paw.style.backgroundImage='url(scenario-02/art/paw-'+(selected.has('local')?'filled':'outline')+'.svg)';
+      next.setAttribute('aria-disabled',String(!selected.size));
+      next.style.opacity=selected.size?'1':'.45';
+    }
+    pick(next,'다음',()=>{
+      if(selected.size)navigate(selected.has('family')?'invite':selected.has('cloud')?'backup':'photos');
+    });
+    refresh();
+  }
   function startImportProgress(){
     const label=byId('33749');
     const track=byId('33750');
@@ -277,6 +315,10 @@ window.petScenario = (() => {
     }
     if(current.startsWith('companion')){
       layers('Option').forEach(node=>pick(node,node.textContent,()=>{draft.companion=node.textContent;persist();if(current==='companion')navigate('companion-selected');else layers('Option').forEach(n=>mark(n,n===node))}));return
+    }
+    if(current==='source'||current==='album'){setupPhotoSources();return}
+    if(current==='invited'&&Array.isArray(draft.photoSources)){
+      pick(layer('WF/Button'),'확인',()=>navigate(draft.photoSources.includes('cloud')?'backup':'photos'));return
     }
     if(current==='invite')pick(byId('28452'),'초대장 열기',()=>navigate('envelope'));
     if(current==='envelope')pick(byId('29469'),'초대장 보내기',()=>navigate('recipients'));
