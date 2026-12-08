@@ -123,3 +123,17 @@ body.detail[data-screen="scenario-02"] .app-shell {padding:0!important;}
   @keyframes s-dim-in {from {opacity:0} to {opacity:1}}
   @keyframes s-mask-in {from {background-color:transparent} to {background-color:#20232d55}}
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .s-stage:is([data-route="invite"],[data-route="envelope"]) [data-layer="Ellipse 60_Blue"] {
+    animation:s-envelope-glow 8s ease-in-out infinite alternate;
+  }
+  .s-stage:is([data-route="invite"],[data-route="envelope"]) [data-layer="Ellipse 57_Blue"] {
+    animation:s-envelope-glow 6.5s ease-in-out -2s infinite alternate-reverse;
+  }
+}
+@keyframes s-envelope-glow {
+  from {translate:-10px 4px;scale:.95;opacity:.78}
+  50% {translate:3px -8px;scale:1.04;opacity:.94}
+  to {translate:13px 5px;scale:1.09;opacity:1}
+}
